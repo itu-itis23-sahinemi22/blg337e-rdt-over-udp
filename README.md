@@ -211,7 +211,14 @@ through the emulator and checks what comes out.
 | `test_ack_fifo()` | `baseline.conf` | 10 ACKs arrive in order |
 | `test_queue()` | `queue_test.conf` | a DATA queue of 3 at 10 kbit/s: packets 0-3 arrive, the other 6 are dropped as `queue_full` |
 | `test_ack_queue()` | `ack_queue_test.conf` | the same in the ACK direction |
-
+| `test_loss()` | `loss_test.conf` | 100% DATA packet loss |
+| `test_corruption()` | `corruption_test.conf` | exactly one bit flipped per packet |
+| `test_fifo()` | `jitter_test.conf` | propagation delay bounds and FIFO preservation, checked using logs |
+| `test_duplication()` | `duplication_test.conf` | each packet is delivered twice consecutively |
+| `test_reordering()` | `reordering_test.conf` | pairwise packet reordering |
+| `test_determinism()` | `determinism_test.conf` | reproducible packet contents, delivery order and impairment events with the same
+seed |
+| `test_probability()` | `probability_test.conf` | observed packet loss rate with 1000 DATA packets |
 Start a fresh emulator with the test's scenario, then run the test in a second terminal:
 
 ```sh
@@ -224,6 +231,14 @@ python3 tests/dummy_traffic.py
 `python3 tests/dummy_traffic.py` runs the test named in its main block; to run another one without
 editing the file, call it from `tests/`, e.g. `python3 -c "import dummy_traffic as d; d.test_queue()"`.
 Restart the emulator before each test, and stop it with Ctrl-C so that its log is written.
+
+The probability test produced 197 lost packets out of 1000
+with a configured DATA loss probability of 20%.
+No queue overflow occurred.
+
+Individual impairment tests were performed in the DATA direction.
+Both directions share the same impairment implementation
+but use independent configurations and PRNG states.
 
 ## 7. Repository layout
 

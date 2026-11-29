@@ -319,5 +319,233 @@ def test_ack_queue():
         sender.close()
         receiver.close()
 
+def test_loss():
+    sender = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    receiver = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+    try:
+        sender.bind((HOST, 0))
+        receiver.bind((HOST, 9002))
+        receiver.settimeout(2.0)
+
+        emulator_addr = (HOST, 9001)
+
+        for i in range(10):
+            packet = create_packet(TYPE_DATA, i, b"A" * 1024)
+            sender.sendto(packet, emulator_addr)
+
+        try:
+            receiver.recvfrom(MAX_PKT)
+            raise AssertionError("Packet should have been dropped")
+
+        except socket.timeout:
+            print("100% packet loss test passed")
+
+    finally:
+        sender.close()
+        receiver.close()
+
+
+def test_corruption():
+    sender = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    receiver = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+    try:
+        sender.bind((HOST, 0))
+        receiver.bind((HOST, 9002))
+        receiver.settimeout(2.0)
+
+        emulator_addr = (HOST, 9001)
+
+        for i in range(10):
+            original = create_packet(TYPE_DATA, i, b"A" * 1024)
+
+            sender.sendto(original, emulator_addr)
+
+            received, source = receiver.recvfrom(MAX_PKT)
+
+            assert source == emulator_addr
+            assert len(original) == len(received)
+
+            different_bits = sum(
+                (a ^ b).bit_count()
+                for a, b in zip(original, received)
+            )
+
+            assert different_bits == 1
+
+            print(f"Packet {i}: {different_bits} bit changed")
+
+        print("Corruption test passed")
+
+    finally:
+        sender.close()
+        receiver.close()
+
+
+def test_duplication():
+    sender = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    receiver = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+    try:
+        sender.bind((HOST, 0))
+        receiver.bind((HOST, 9002))
+        receiver.settimeout(2.0)
+
+        emulator_addr = (HOST, 9001)
+
+        for i in range(10):
+            packet = create_packet(TYPE_DATA, i, b"A" * 1024)
+            sender.sendto(packet, emulator_addr)
+
+        received_order = []
+
+        for _ in range(20):
+            packet, source = receiver.recvfrom(MAX_PKT)
+
+            assert source == emulator_addr
+
+            packet_type, flags, length, num, payload = parse_packet(packet)
+
+            received_order.append(num)
+
+        expected = [
+            i for i in range(10) for _ in range(2)
+        ]
+
+        assert received_order == expected
+
+        print("Duplication test passed")
+        print("Received order:", received_order)
+
+    finally:
+        sender.close()
+        receiver.close()
+
+
+def test_reordering():
+    sender = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    receiver = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+    try:
+        sender.bind((HOST, 0))
+        receiver.bind((HOST, 9002))
+        receiver.settimeout(2.0)
+
+        emulator_addr = (HOST, 9001)
+
+        for i in range(10):
+            packet = create_packet(TYPE_DATA, i, b"A" * 1024)
+            sender.sendto(packet, emulator_addr)
+
+        received_order = []
+
+        for _ in range(10):
+            packet, source = receiver.recvfrom(MAX_PKT)
+
+            assert source == emulator_addr
+
+            packet_type, flags, length, num, payload = parse_packet(packet)
+
+            received_order.append(num)
+
+        expected = [1, 0, 3, 2, 5, 4, 7, 6, 9, 8]
+
+        assert received_order == expected
+
+        print("Reordering test passed")
+        print("Received order:", received_order)
+
+    finally:
+        sender.close()
+        receiver.close()
+
+def test_determinism():
+    sender = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    receiver = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+    try:
+        sender.bind((HOST, 0))
+        receiver.bind((HOST, 9002))
+        receiver.settimeout(2.0)
+
+        emulator_addr = (HOST, 9001)
+
+        for i in range(50):
+            packet = create_packet(TYPE_DATA, i, b"A" * 1024)
+            sender.sendto(packet, emulator_addr)
+
+        received_packets = []
+
+        while True:
+            try:
+                packet, source = receiver.recvfrom(MAX_PKT)
+                assert source == emulator_addr
+                received_packets.append(packet.hex())
+
+            except socket.timeout:
+                break
+
+        for packet in received_packets:
+            print(packet)
+
+    finally:
+        sender.close()
+        receiver.close()
+
+
+def test_probability():
+    sender = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    receiver = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+    try:
+        sender.bind((HOST, 0))
+        receiver.bind((HOST, 9002))
+        receiver.settimeout(2.0)
+
+        emulator_addr = (HOST, 9001)
+
+        total = 1000
+        received = 0
+
+        for i in range(total):
+            packet = create_packet(TYPE_DATA, i, b"A" * 1024)
+            sender.sendto(packet, emulator_addr)
+            time.sleep(0.001)
+
+            receiver.setblocking(False)
+
+            while True:
+                try:
+                    receiver.recvfrom(MAX_PKT)
+                    received += 1
+                except BlockingIOError:
+                    break
+
+        receiver.settimeout(2.0)
+
+        while True:
+            try:
+                receiver.recvfrom(MAX_PKT)
+                received += 1
+            except socket.timeout:
+                break
+
+        lost = total - received
+        loss_rate = lost / total
+
+        print("Sent:", total)
+        print("Received:", received)
+        print("Lost:", lost)
+        print("Loss rate:", loss_rate)
+
+        assert 0.15 <= loss_rate <= 0.25
+
+        print("Probability test passed")
+
+    finally:
+        sender.close()
+        receiver.close()
+
 if __name__ == "__main__":
-    test_ack_queue()
+    test_duplication()

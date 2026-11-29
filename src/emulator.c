@@ -3,6 +3,7 @@
 #include "udp.h"
 #include "log.h"
 #include "packet.h"
+#include "prng.h"
 
 #include <limits.h>
 #include <stdio.h>
@@ -50,6 +51,9 @@ typedef struct queued_packet {
     uint64_t tx_start_us;
     uint64_t tx_end_us;
     uint64_t arrival_us;
+    int64_t jitter_us;
+    bool duplicate;
+    bool reorder;
     struct queued_packet *next;
 } queued_packet_t;
 
@@ -64,11 +68,47 @@ typedef struct {
     packet_queue_t waiting;
     packet_queue_t propagating;
     queued_packet_t *transmitting;
+    queued_packet_t *held_packet;
     uint64_t received_count;
     const char *name;
+    prng_t rng;
+    uint64_t last_arrival_us;
 } direction_state_t;
 
+typedef struct {
+    bool loss;
+    bool corruption;
+    bool duplication;
+    bool reordering;
+    double jitter;
+    uint32_t corrupt_bit;
+} impairment_decisions_t;
+
 static volatile sig_atomic_t running = 1;
+
+static impairment_decisions_t draw_impairments(
+    direction_state_t *state)
+{
+    impairment_decisions_t decisions;
+
+    decisions.loss =
+        prng_chance(&state->rng, state->config.loss);
+
+    decisions.corruption =
+        prng_chance(&state->rng, state->config.corruption);
+
+    decisions.duplication =
+        prng_chance(&state->rng, state->config.duplication);
+
+    decisions.reordering =
+        prng_chance(&state->rng, state->config.reordering);
+
+    decisions.jitter = prng_uniform(&state->rng);
+
+    decisions.corrupt_bit = prng_next(&state->rng);
+
+    return decisions;
+}
 
 static char *trim(char *str)
 {
@@ -411,7 +451,17 @@ static void packet_destroy(queued_packet_t *packet)
     free(packet);
 }
 
-static void log_packet(const char *event, const direction_state_t *state, const queued_packet_t *packet, const char *reason)
+static void corrupt_packet(queued_packet_t *packet, uint32_t random_value)
+{
+    size_t bit_index = random_value % (packet->size * 8);
+
+    size_t byte_index = bit_index / 8;
+    size_t bit_offset = bit_index % 8;
+
+    packet->bytes[byte_index] ^= (1U << bit_offset);
+}
+
+static void log_packet(const char *event, const direction_state_t *state, const queued_packet_t *packet, const char *reason, int dup)
 {
     log_event(
     event,
@@ -419,12 +469,13 @@ static void log_packet(const char *event, const direction_state_t *state, const 
     packet->num,
     packet->len,
     packet->flags,
-    "dir=%s id=%" PRIu64 " dup=0 reason=%s"
+    "dir=%s id=%" PRIu64 " dup=%d reason=%s"
     " tx_start_us=%" PRIu64
     " tx_end_us=%" PRIu64
     " arrival_us=%" PRIu64,
     state->name,
     packet->id,
+    dup,
     reason != NULL ? reason : "none",
     packet->tx_start_us,
     packet->tx_end_us,
@@ -498,7 +549,7 @@ static void start_transmission(direction_state_t *state, uint64_t now)
     packet->tx_end_us = now + transmission_time_us(packet->size, state->config.rate_bps);
     state->transmitting = packet;
 
-    log_packet("tx_start", state, packet, NULL);
+    log_packet("tx_start", state, packet, NULL,0);
 }
 
 static void finish_transmission(direction_state_t *state, uint64_t now)
@@ -510,9 +561,17 @@ static void finish_transmission(direction_state_t *state, uint64_t now)
 
         uint64_t finished_at = packet->tx_end_us;
 
-        packet->arrival_us = finished_at + (uint64_t)state->config.delay_ms * 1000ULL;
+        int64_t delay_us = (int64_t)state->config.delay_ms * 1000 + packet->jitter_us;
+    
+        packet->arrival_us = finished_at + (uint64_t)delay_us;
+    
+        if (packet->arrival_us < state->last_arrival_us) {
+            packet->arrival_us = state->last_arrival_us;
+        }
+    
+        state->last_arrival_us = packet->arrival_us;
 
-        log_packet("tx_end", state, packet, NULL);
+        log_packet("tx_end", state, packet, NULL,0);
 
         state->transmitting = NULL;
 
@@ -523,30 +582,88 @@ static void finish_transmission(direction_state_t *state, uint64_t now)
     }
 
 }
-
-static bool forward_packets(direction_state_t *state, int fd, const struct sockaddr_in *destination, uint64_t now)
+static bool deliver_packet(direction_state_t *state, int fd, const struct sockaddr_in *destination, queued_packet_t *packet)
 {
-    while (state->propagating.head != NULL && state->propagating.head->arrival_us <= now) {
-
-    queued_packet_t *packet = queue_pop(&state->propagating);
-
-    ssize_t sent = sendto(fd, packet->bytes, packet->size, 0, (const struct sockaddr *)destination, sizeof(*destination));
+    ssize_t sent = sendto(
+        fd,
+        packet->bytes,
+        packet->size,
+        0,
+        (const struct sockaddr *)destination,
+        sizeof(*destination)
+    );
 
     if (sent < 0 || (size_t)sent != packet->size) {
-        fprintf(stderr, "Failed to forward packet\n");
-        log_packet("drop", state, packet, "send_failed");
+        log_packet("drop", state, packet, "send_failed",0);
         packet_destroy(packet);
-    
         return false;
     }
 
-    log_packet("forward", state, packet, NULL);
+    log_packet("forward", state, packet, NULL,0);
+
+    if (packet->duplicate) {
+        ssize_t duplicate_sent = sendto(
+            fd,
+            packet->bytes,
+            packet->size,
+            0,
+            (const struct sockaddr *)destination,
+            sizeof(*destination)
+        );
+
+        if (duplicate_sent < 0 ||
+            (size_t)duplicate_sent != packet->size) {
+            log_packet("drop", state, packet, "send_failed",1);
+            packet_destroy(packet);
+            return false;
+        }
+
+        log_packet("duplicate", state, packet, NULL,1);
+    }
+
     packet_destroy(packet);
+    return true;
+}
+static bool forward_packets(
+    direction_state_t *state,
+    int fd,
+    const struct sockaddr_in *destination,
+    uint64_t now)
+{
+    while (state->propagating.head != NULL &&
+           state->propagating.head->arrival_us <= now) {
+
+        queued_packet_t *packet =
+            queue_pop(&state->propagating);
+
+        if (packet->reorder &&
+            state->held_packet == NULL) {
+
+            state->held_packet = packet;
+
+            log_packet("reorder", state, packet, NULL,0);
+
+            continue;
+        }
+
+        if (!deliver_packet(state, fd, destination, packet)) {
+            return false;
+        }
+
+        if (state->held_packet != NULL) {
+
+            queued_packet_t *held = state->held_packet;
+
+            state->held_packet = NULL;
+
+            if (!deliver_packet(state, fd, destination, held)) {
+                return false;
+            }
+        }
     }
 
     return true;
 }
-
 static bool receive_packet(
     int fd,
     direction_state_t *data,
@@ -620,20 +737,40 @@ static bool receive_packet(
         return false;
     }
 
-    log_packet("recv", state, packet, NULL);
+    log_packet("recv", state, packet, NULL,0);
 
     uint64_t now = now_us();
 
     finish_transmission(state, now);
 
+    impairment_decisions_t decisions = draw_impairments(state);
+
+    if (decisions.loss) {
+        log_packet("drop", state, packet, "loss",0);
+        packet_destroy(packet);
+        return true;
+    }
+    
     if (state->waiting.count >= state->config.queue_capacity) {
-        log_packet("drop", state, packet, "queue_full");
+        log_packet("drop", state, packet, "queue_full",0);
         packet_destroy(packet);
         return true;
     }
 
+    if (decisions.corruption) {
+        corrupt_packet(packet, decisions.corrupt_bit);
+        log_packet("corrupt", state, packet, NULL,0);
+    }
+
+    packet->jitter_us = (int64_t)(
+        (2.0 * decisions.jitter - 1.0)
+        * state->config.jitter_ms
+        * 1000.0
+    );
+    packet->duplicate = decisions.duplication;
+    packet->reorder = decisions.reordering;
     queue_push(&state->waiting, packet);
-    log_packet("enqueue", state, packet, NULL);
+    log_packet("enqueue", state, packet, NULL,0);
     start_transmission(state, now);
 
     return true;
@@ -776,6 +913,9 @@ int main(int argc, char **argv)
     data.name = "data";
     ack.name = "ack";
 
+    prng_init(&data.rng, config.seed);
+    prng_init(&ack.rng, config.seed ^ 0x80000000U);
+
     uint64_t next_id = 1;
 
     printf("Emulator listening on port %u\n",(unsigned int)config.listen_port);
@@ -846,10 +986,12 @@ int main(int argc, char **argv)
     queue_clear(&data.waiting);
     queue_clear(&data.propagating);
     packet_destroy(data.transmitting);
-           
+    packet_destroy(data.held_packet);
+
     queue_clear(&ack.waiting);
     queue_clear(&ack.propagating);
     packet_destroy(ack.transmitting);
+    packet_destroy(ack.held_packet);
            
     close(fd);
            
