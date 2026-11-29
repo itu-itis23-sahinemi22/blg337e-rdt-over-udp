@@ -8,7 +8,7 @@ The byte-level contract between the programs is in [interfaces.md](interfaces.md
 this specification. It is not repeated here; this document refers to it as "interfaces §N":
 
 | interfaces | Contents |
-|------------|----------|
+|----------|--------------------------------------------------------------------|
 | §1 | The three processes and who sends what to whom |
 | §2 | Packet layout, byte order, CRC-32, validation order |
 | §3 | What an ACK means, the receiver's rules, how the sender reads an ACK |
@@ -35,7 +35,7 @@ The state-machine diagrams are in section 9.
 The layout is in interfaces §2.1: a 12-byte header, big-endian, followed by the payload.
 
 | Field   | Size    | Why it exists | Why this size |
-|---------|---------|---------------|---------------|
+|-------|-------|----------------------------------------------------------------------|----------------------------------------------------------------------|
 | `type`  | 1 byte  | Required by the assignment: tells DATA from ACK, so each program accepts only the type it expects (interfaces §2.5). | Two values are used. 0 is invalid, so a zeroed buffer is never a valid packet. |
 | `flags` | 1 byte  | The only field beyond the required ones. `LAST` ends the transfer without a separate packet type (section 7). `RETX` marks retransmissions in the emulator's log, which the link-utilization metric needs; sequence numbers cannot tell, because they wrap. The protocol itself never reads `RETX`. | One byte holds both bits; the other six are reserved. |
 | `len`   | 2 bytes | Required. Payloads differ in length: the last packet is usually shorter, and an empty file is one packet with `len = 0`. `len` must also equal the received size minus 12, a second check after the CRC. | 16 bits cover the largest UDP payload; the max payload is 65495 bytes so that header and payload fit in one UDP datagram. |
@@ -81,7 +81,7 @@ window. The receiver stores it as new data (`sr_on_data()` checks "inside the wi
 ### 3.3 Larger windows
 
 A window above these limits is accepted on purpose, with a warning on `stderr` and in the log
-(interfaces §5.2), so that Experiment 5 (#23) can show both failures. A transfer with such a window
+(interfaces §5.2), so that Experiment 5 can show both failures. A transfer with such a window
 can end with status 0 and still deliver a wrong file; only the SHA-256 comparison shows it.
 
 ## 4. Sender
@@ -107,7 +107,7 @@ can end with status 0 and still deliver a wrong file; only the SHA-256 compariso
 ### 4.2 Overview
 
 |                 | Stop-and-Wait | Go-Back-N | Selective Repeat |
-|-----------------|---------------|-----------|------------------|
+|-------------------|-------------------------------|------------------------------------------------------|------------------------------------------|
 | Outstanding     | 1 packet      | up to `W` | up to `W` |
 | An ACK acknowledges | the packet it names | every packet before the number it carries (cumulative) | the packet it names (individual) |
 | Timers          | one, for the outstanding packet | one, for `base` | one per outstanding packet |
@@ -187,10 +187,10 @@ takes milliseconds; the time left is rounded up, so a timer never fires early.
 ### 5.2 Parameters and their reasons
 
 | Parameter | Value | Reason |
-|-----------|-------|--------|
+|--------------------|--------------------------------|----------------------------------------------------------------------|
 | `α`, `β`, `K` | 1/8, 1/4, 4 | The values of RFC 6298. Keeping the standard constants lets Experiment 3 compare our RTO with the standard estimator's, and 1/8 and 1/4 are exact in integer arithmetic. |
 | Initial RTO | 1 s, or `RTO_min` if larger | RFC 6298 (2.1). It is longer than the RTT of the first packet in every experiment: at most about 450 ms, at 200 ms propagation delay with 20 ms jitter each way. So the first packet is never resent before its ACK could arrive. |
-| `RTO_min` | `-r`, 1–1999 ms, default 200 ms | Linux's minimum RTO. RFC 6298 (2.4) asks for 1 s as a conservative choice for the Internet, where a TCP receiver may also delay its ACKs by up to 500 ms (RFC 1122). Here the path is the emulator and the receiver acknowledges every packet at once. At the baseline (about 48 ms RTT with Stop-and-Wait), a loss costs an RTO of about 250 ms, 5 RTTs; with a 1 s minimum it would cost about 20 RTTs and dominate Experiment 2. 200 ms is still far above the few milliseconds of scheduling delay that three processes on one machine can add. `-r` must stay below `RTO_max`; from 2 s on the RTO would stay fixed at `-r` (#46, interfaces §5.2). |
+| `RTO_min` | `-r`, 1–1999 ms, default 200 ms | Linux's minimum RTO. RFC 6298 (2.4) asks for 1 s as a conservative choice for the Internet, where a TCP receiver may also delay its ACKs by up to 500 ms (RFC 1122). Here the path is the emulator and the receiver acknowledges every packet at once. At the baseline (about 48 ms RTT with Stop-and-Wait), a loss costs an RTO of about 250 ms, 5 RTTs; with a 1 s minimum it would cost about 20 RTTs and dominate Experiment 2. 200 ms is still far above the few milliseconds of scheduling delay that three processes on one machine can add. `-r` must stay below `RTO_max`; from 2 s on the RTO would stay fixed at `-r` (interfaces §5.2). |
 | Margin above `SRTT` | `max(RTO_min, K · RTTVAR)` | RFC 6298 uses `max(G, K · RTTVAR)`, with `G` the clock granularity (1 ms with `poll()`). We use `RTO_min` in place of `G`, as Linux does. Without jitter every RTT is the same, and `RTTVAR` shrinks to 0 (it is multiplied by 3/4 at every sample). The RFC formula then gives `RTO = SRTT + 1 ms`. With `W = 32` at the baseline, the queue makes the RTT about 265 ms, which is above `RTO_min` itself, so the minimum would not help: an ACK 2 ms late would trigger a needless retransmission. With our margin the RTO stays at least `RTO_min` above `SRTT`. |
 | `RTO_max` | 2 s | RFC 6298 (2.5) allows a maximum only if it is at least 60 s, for paths whose RTT nobody knows. Here the emulator sets the RTT, and the largest one in the experiments is about 1 s: Selective Repeat with `W = 64` at 200 ms delay sends its whole first window at once, and its last packet waits 522 ms in the queue behind the other 63 (63 × 1036 bytes at 1 Mbit/s), on top of the 408 ms RTT and up to 40 ms of jitter: about 970 ms. 2 s stays above that plus the 200 ms margin. It also bounds how long a sender that has not given up can stay silent, which sets the receiver's linger time `-q` (interfaces §4.2): with a 60 s maximum, `-q` would have to be at least ten minutes. |
 | Backoff | × 2 per timeout, up to `RTO_max` | RFC 6298 (5.5). If the RTT has suddenly grown, the doubled RTO soon exceeds it. Karn's rule (5.3) means retransmitted packets give no samples, so without the backoff the RTO would never catch up. |
@@ -219,14 +219,14 @@ and the backed-off RTO stays until the next sample.
   each packet has its own ACK, Selective Repeat gets the most samples.
 
 Every sample is logged as an `rtt_sample` event and every change of the RTO as an `rto_update` event
-(the log format is #2). Experiment 3 plots both.
+(the log format is in interfaces §6). Experiment 3 plots both.
 
 ## 6. Receiver
 
 The receiver's rules are in interfaces §3.1. In short:
 
 | | Expected packet | Other packet in the window (SR) | Packet just below the window | Anything else |
-|---|---|---|---|---|
+|--------------------|------------------------------------------------------|--------------------------------------|--------------------------------|--------------------------------|
 | **Stop-and-Wait** | deliver, ACK `num` | — | discard, ACK `num` | discard, ACK `num` |
 | **Go-Back-N** | deliver, ACK the new expected number | — | discard, ACK the expected number | discard, ACK the expected number |
 | **Selective Repeat** | deliver it and every stored packet after it, ACK `num` | store unless already stored, ACK `num` | discard, ACK `num` | discard, no ACK |
@@ -258,7 +258,7 @@ Termination is specified in interfaces §4; the design choice is explained in in
 ## 8. How each impairment is handled
 
 | Impairment | Stop-and-Wait | Go-Back-N | Selective Repeat |
-|------------|---------------|-----------|------------------|
+|-----------|----------------------------------------------------------------------|----------------------------------------------------------------------|----------------------------------------------------------------------|
 | DATA loss | Timeout, the packet is resent. | The packets after it arrive out of order and are discarded; each is answered with the ACK of the lost one, which the sender ignores. Timeout, the whole window is resent. | The packets after it are stored and acknowledged. Only the lost one times out and is resent. |
 | ACK loss | Timeout, the packet is resent; the receiver discards the duplicate and acknowledges it again. | The next cumulative ACK covers it. Only if no later ACK arrives before the timer expires is the window resent. | That packet times out and is resent; the receiver discards the duplicate and acknowledges it again. |
 | Corruption | The CRC check fails and the packet is dropped: the same as losing that DATA packet or ACK. | Same | Same |
@@ -318,7 +318,7 @@ They differ in what they deliver and which ACK they send.
 ## 10. Where it is implemented
 
 | Part | Code |
-|------|------|
+|--------------------------------------------------|-------------------------------------------------------------------|
 | Packet layout, build and check | `src/common/packet.h`, `src/common/packet.c` |
 | CRC-32 | `src/common/crc32.c` |
 | Sender: Stop-and-Wait, Go-Back-N, Selective Repeat | `sw_run()`, `gbn_run()`, `sr_run()` in `src/sender.c` |
