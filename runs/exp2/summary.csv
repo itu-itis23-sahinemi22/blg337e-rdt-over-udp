@@ -1,0 +1,10 @@
+protocol,w,k,scenario,sender_args,receiver_args,data_delay_ms,data_jitter_ms,data_loss,ack_loss,data_corruption,ack_corruption,data_duplication,ack_duplication,data_reordering,ack_reordering,runs,completed,intact,completion_s_mean,completion_s_std,goodput_kbps_mean,goodput_kbps_std,retx_overhead_mean,retx_overhead_std,link_utilization_mean,link_utilization_std,retransmissions_mean,retransmissions_std,timeouts_mean,timeouts_std,rtt_mean_ms_mean,rtt_mean_ms_std,rto_final_ms_mean,rto_final_ms_std
+sw,1,7,scenarios/baseline.conf,,,20,0,0,0,0,0,0,0,0,0,1,1,1,12.8176,0,163.615,0,0,0,0.165533,0,0,0,0,0,50.0465,0,250.062,0
+gbn,16,7,scenarios/baseline.conf,,,20,0,0,0,0,0,0,0,0,0,1,1,1,2.16363,0,969.273,0,0,0,0.980632,0,0,0,0,0,131.3,0,332.571,0
+sr,16,7,scenarios/baseline.conf,,,20,0,0,0,0,0,0,0,0,0,1,1,1,2.16599,0,968.218,0,0,0,0.979564,0,0,0,0,0,131.314,0,333.088,0
+sw,1,7,scenarios/exp2-loss5.conf,,,20,0,0.05,0,0,0,0,0,0,0,5,5,5,17.3463,1.45591,121.554,9.76704,0.0516279,0.0163041,0.116955,0.0113381,14,4.63681,14,4.63681,50.0962,0.0428453,250.101,0.065156
+gbn,16,7,scenarios/exp2-loss5.conf,,,20,0,0.05,0,0,0,0,0,0,0,5,5,5,10.3143,3.39186,233.735,118.726,0.399678,0.0722627,0.22544,0.117623,174.8,45.3564,11.4,3.04959,129.627,0.595409,931.971,722.622
+sr,16,7,scenarios/exp2-loss5.conf,,,20,0,0.05,0,0,0,0,0,0,0,5,5,5,4.011,0.875606,543.305,120.326,0.0516279,0.0163041,0.521976,0.124383,14,4.63681,14,4.63681,113.628,5.48292,505.65,160.303
+sw,1,7,scenarios/exp2-loss10.conf,,,20,0,0.10,0,0,0,0,0,0,0,5,5,5,23.0585,1.69633,91.3467,6.75932,0.107246,0.0127618,0.0827145,0.00708911,30.8,4.08656,30.8,4.08656,50.0556,0.0732571,400.153,136.843
+gbn,16,7,scenarios/exp2-loss10.conf,,,20,0,0.10,0,0,0,0,0,0,0,5,5,5,32.1666,7.67293,68.0763,15.3102,0.58418,0.0322583,0.0620265,0.0139452,362.6,47.6477,23.4,3.20936,126.882,4.35987,1396.68,683.924
+sr,16,7,scenarios/exp2-loss10.conf,,,20,0,0.10,0,0,0,0,0,0,0,5,5,5,7.03349,1.71517,312.187,73.062,0.107246,0.0127618,0.282671,0.0693884,30.8,4.08656,30.8,4.08656,97.5005,3.55554,862.756,398.267
