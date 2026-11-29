@@ -7,6 +7,7 @@ Reads every run folder that scripts/run_one.sh (#10) wrote under runs/<experimen
 
     runs/<experiment>/metrics.csv   one row per run
     runs/<experiment>/summary.csv   mean and standard deviation over the seeds of each configuration
+    runs/<experiment>/tables.md     the result tables of the report in Markdown (analysis/tables.py)
     runs/<experiment>/plots/*.png   the plots of exp1 to exp4 (exp5 and robust: tables only)
 
 The metrics, as defined in docs/interfaces.md section 6.4 and section 3.3 of the assignment:
@@ -37,6 +38,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.lines import Line2D  # noqa: E402
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import tables  # noqa: E402
 import theory  # noqa: E402
 
 HEADER_BYTES = 12
@@ -260,7 +262,7 @@ def cell(value):
 
 def write_csv(path, columns, rows):
     with open(path, "w", newline="") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         writer.writerow(columns)
         for row in rows:
             writer.writerow([cell(row.get(c)) for c in columns])
@@ -580,6 +582,7 @@ def main(argv):
     summary, columns = summarize(rows)
     summary.sort(key=lambda s: sort_key({**s, "seed": "", "run": ""}))
     write_csv(os.path.join(exp_dir, "summary.csv"), columns, summary)
+    has_tables = tables.write_tables(exp, rows, os.path.join(exp_dir, "tables.md"))
 
     plotters = {"exp1": plot_exp1, "exp2": plot_exp2, "exp4": plot_exp4,
                 "exp3": lambda r, p: plot_exp3(r, series, p)}
@@ -592,6 +595,7 @@ def main(argv):
 
     intact = sum(1 for r in rows if r["hash_match"] == "yes")
     print(f"analyze: {exp_dir}: {len(rows)} runs, {intact} intact; metrics.csv, summary.csv"
+          + (", tables.md" if has_tables else "")
           + (f", {len(written)} plots in plots/" if written else ""))
     return 0
 
