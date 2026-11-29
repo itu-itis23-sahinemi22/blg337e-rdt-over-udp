@@ -198,14 +198,41 @@ python3 analysis/theory.py                       # the expected values of Experi
 The metrics are defined at the top of [analysis/analyze.py](analysis/analyze.py) and in
 docs/interfaces.md 6.4.
 
-## 6. Repository layout
+## 6. Emulator tests
+
+The dummy traffic generator [tests/dummy_traffic.py](tests/dummy_traffic.py) tests the emulator
+without the real sender and receiver: it sends its own DATA and ACK packets, with a correct CRC-32,
+through the emulator and checks what comes out.
+
+| Test function | Scenario | Checks |
+|---|---|---|
+| `test_relay()` | `baseline.conf` | one DATA packet and one ACK are relayed, and the RTT |
+| `test_fifo()` | `baseline.conf` | 10 DATA packets arrive in order |
+| `test_ack_fifo()` | `baseline.conf` | 10 ACKs arrive in order |
+| `test_queue()` | `queue_test.conf` | a DATA queue of 3 at 10 kbit/s: packets 0-3 arrive, the other 6 are dropped as `queue_full` |
+| `test_ack_queue()` | `ack_queue_test.conf` | the same in the ACK direction |
+
+Start a fresh emulator with the test's scenario, then run the test in a second terminal:
+
+```sh
+make
+mkdir -p runs/scratch
+./bin/emulator scenarios/baseline.conf
+python3 tests/dummy_traffic.py
+```
+
+`python3 tests/dummy_traffic.py` runs the test named in its main block; to run another one without
+editing the file, call it from `tests/`, e.g. `python3 -c "import dummy_traffic as d; d.test_queue()"`.
+Restart the emulator before each test, and stop it with Ctrl-C so that its log is written.
+
+## 7. Repository layout
 
 | Path | Content |
 |---|---|
 | `src/sender.c`, `src/receiver.c`, `src/emulator.c` | the three programs |
 | `src/common/` | packet format, CRC-32, RTO estimator, CLI, UDP, log and PRNG helpers |
-| `tests/` | unit tests (`make test`) and the smoke test (`make smoke`) |
-| `scenarios/` | emulator configuration of every experiment |
+| `tests/` | unit tests (`make test`), the smoke test (`make smoke`), the emulator tests (`dummy_traffic.py`) |
+| `scenarios/` | emulator configuration of every experiment, and of the emulator tests |
 | `scripts/` | `run_one.sh`, `run_all.sh` |
 | `analysis/` | `analyze.py`, `theory.py` |
 | `data/test.bin` | the test file |
