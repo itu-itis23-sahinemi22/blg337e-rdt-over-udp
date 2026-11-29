@@ -5,6 +5,7 @@
 #   make smoke    end-to-end smoke test: the real sender and receiver over loopback
 #   make diagrams render docs/diagrams/*.dot to PNG (needs Graphviz: apt install graphviz)
 #   make spec     docs/protocol-specification.pdf from docs/protocol.md + docs/interfaces.md (needs pandoc, xelatex)
+#   make report   report/technical-report.pdf from report/NN-*.md and the plots in runs/ (needs pandoc, xelatex)
 #   make clean    remove build/ and bin/
 #
 # Extra flags can be passed without losing the required ones, e.g.
@@ -31,7 +32,7 @@ TEST_BIN   := $(TEST_SRC:tests/%.c=$(BUILD)/tests/%)
 
 COMPILE = $(CC) $(BASE_CPPFLAGS) $(CPPFLAGS) $(BASE_CFLAGS) $(CFLAGS)
 
-.PHONY: all test smoke diagrams spec clean
+.PHONY: all test smoke diagrams spec report clean
 .SECONDARY:
 
 all: $(BINARIES)
@@ -78,6 +79,15 @@ $(SPEC_PDF): docs/protocol.md docs/interfaces.md docs/pdf-header.tex $(DIAGRAMS)
 		-M title="BLG 337E Project 1: Protocol Specification" \
 		-M subtitle="Reliable data transfer over UDP: Stop-and-Wait, Go-Back-N, Selective Repeat" \
 		-M author="Emir Şahin (150220072)" -M author="Yakup Mete Mağden (150240082)"
+
+# the technical report as one PDF: the sections in order, with the plots of runs/*/plots
+REPORT_PDF := report/technical-report.pdf
+REPORT_MD := $(sort $(wildcard report/[0-9][0-9]-*.md))
+
+report: $(REPORT_PDF)
+
+$(REPORT_PDF): $(REPORT_MD) report/pdf-header.tex docs/pdf-header.tex
+	pandoc $(REPORT_MD) -o $@ $(PDF_FLAGS) --include-in-header=report/pdf-header.tex 		--toc-depth=2 --resource-path=report 		-M title="BLG 337E Project 1: Technical Report" 		-M subtitle="Reliable data transfer over UDP: Stop-and-Wait, Go-Back-N, Selective Repeat" 		-M author="Emir Şahin (150220072)" -M author="Yakup Mete Mağden (150240082)"
 
 clean:
 	rm -rf $(BUILD) $(BIN)

@@ -13,7 +13,7 @@ direction, 20 ms propagation delay, $k = 7$, and $W = 16$ for Go-Back-N and Sele
 are not lost.
 
 | $p$  | Scenario file                 | Seeds                                                       | Runs per protocol |
-|------|-------------------------------|-------------------------------------------------------------|-------------------|
+|------|------------------------------|------------------------------------------------------------|----------|
 | 0    | `scenarios/baseline.conf`     | 337                                                         | 1                 |
 | 5 %  | `scenarios/exp2-loss5.conf`   | 3141592653, 2718281828, 1414213562, 1732050807, 2236067977 | 5                 |
 | 10 % | `scenarios/exp2-loss10.conf`  | the same five                                               | 5                 |
@@ -34,7 +34,7 @@ model without the sampling noise.
 ### Quantities and assumptions
 
 | Symbol | Meaning | Value |
-|--------|---------|-------|
+|-------------------------------------|----------------------------------------------------------------------|-----------|
 | $N$ | packets in the file, 262144 / 1024 | 256 |
 | $T$ | link time of a DATA packet: 1036 bytes (12-byte header and 1024-byte payload) at 1 Mbit/s | 8.288 ms |
 | $T_a$ | link time of an ACK, 12 bytes | 0.096 ms |
@@ -185,7 +185,7 @@ loss, since they cross the link for the first time.
 ## 6.3 Expected outcome
 
 | Protocol | $p$  | Completion time | Goodput      | Retransmission overhead | Link utilization | Timeouts |
-|----------|------|-----------------|--------------|-------------------------|------------------|----------|
+|----------|------|------------|--------------|----------------|-------------|----------|
 | SW       | 0    | 12.39 s         | 169.3 kbit/s | 0                       | 17.1 %           | 0        |
 | SW       | 5 %  | 16.14 s         | 130.0 kbit/s | 5.0 %                   | 12.5 %           | 13.5     |
 | SW       | 10 % | 21.50 s         | 97.5 kbit/s  | 10.0 %                  | 8.9 %            | 28.4     |
@@ -211,22 +211,144 @@ costs.
 
 ## 6.4 Results
 
-*To be filled in from `runs/exp2/` and its `metrics.csv`.*
+All 33 runs delivered the file intact, and `scripts/run_all.sh exp2` ended with every run as
+expected. The tables below are `runs/exp2/tables.md`, written by `analysis/analyze.py` from the
+logs in `runs/exp2/`; the plots are in `runs/exp2/plots/`.
 
-Raw data, one row per run:
+Raw data, one row per run. "Model, own timeouts" is the completion time that the formulas of
+section 6.2 give for the number of timeouts the run actually had (and, for Go-Back-N, its own number
+of transmissions on the link), instead of the expected number. Every run delivered the file intact.
 
-| Protocol | $p$ | Seed | Completion time | Goodput | Retransmission overhead | Link utilization | Timeouts | Hashes match |
-|----------|-----|------|-----------------|---------|-------------------------|------------------|----------|--------------|
+| Protocol | $p$ | Seed | Time (s) | Model, own timeouts (s) | Overhead (%) | Utilization (%) | Timeouts |
+|----------|------|------------|-------|----------|----------|-------------|----------|
+| SW | 0 % | 337 | 12.82 | 12.39 | 0.0 | 16.6 | 0 |
+| GBN | 0 % | 337 | 2.16 | 2.16 | 0.0 | 98.1 | 0 |
+| SR | 0 % | 337 | 2.17 | 2.16 | 0.0 | 98.0 | 0 |
+| SW | 5 % | 1414213562 | 17.86 | 16.56 | 5.5 | 11.3 | 15 |
+| SW | 5 % | 1732050807 | 17.11 | 16.84 | 5.9 | 11.6 | 16 |
+| SW | 5 % | 2236067977 | 19.58 | 17.95 | 7.2 | 10.0 | 20 |
+| SW | 5 % | 2718281828 | 16.08 | 15.45 | 4.1 | 12.7 | 11 |
+| SW | 5 % | 3141592653 | 16.10 | 14.61 | 3.0 | 12.8 | 8 |
+| GBN | 5 % | 1414213562 | 10.31 | 12.52 | 41.6 | 19.4 | 12 |
+| GBN | 5 % | 1732050807 | 12.71 | 13.45 | 44.8 | 15.6 | 13 |
+| GBN | 5 % | 2236067977 | 13.33 | 13.24 | 42.1 | 14.9 | 13 |
+| GBN | 5 % | 2718281828 | 10.49 | 13.48 | 44.1 | 19.6 | 13 |
+| GBN | 5 % | 3141592653 | 4.73 | 7.38 | 27.3 | 43.2 | 6 |
+| SR | 5 % | 1414213562 | 3.89 | 4.50 | 5.5 | 51.4 | 15 |
+| SR | 5 % | 1732050807 | 4.12 | 4.66 | 5.9 | 48.5 | 16 |
+| SR | 5 % | 2236067977 | 5.33 | 5.28 | 7.2 | 36.9 | 20 |
+| SR | 5 % | 2718281828 | 3.84 | 3.88 | 4.1 | 52.8 | 11 |
+| SR | 5 % | 3141592653 | 2.88 | 3.41 | 3.0 | 71.4 | 8 |
+| SW | 10 % | 1414213562 | 21.08 | 20.39 | 8.9 | 9.3 | 25 |
+| SW | 10 % | 1732050807 | 21.61 | 22.64 | 11.1 | 8.7 | 32 |
+| SW | 10 % | 2236067977 | 25.12 | 23.92 | 12.3 | 7.5 | 36 |
+| SW | 10 % | 2718281828 | 23.35 | 22.64 | 11.1 | 8.0 | 32 |
+| SW | 10 % | 3141592653 | 24.13 | 21.68 | 10.2 | 8.0 | 29 |
+| GBN | 10 % | 1414213562 | 25.88 | 29.20 | 53.9 | 7.3 | 19 |
+| GBN | 10 % | 1732050807 | 31.80 | 34.94 | 59.0 | 6.0 | 23 |
+| GBN | 10 % | 2236067977 | 35.04 | 38.90 | 59.7 | 5.4 | 26 |
+| GBN | 10 % | 2718281828 | 24.55 | 33.48 | 57.0 | 7.8 | 22 |
+| GBN | 10 % | 3141592653 | 43.55 | 40.69 | 62.5 | 4.4 | 27 |
+| SR | 10 % | 1414213562 | 5.12 | 6.06 | 8.9 | 37.5 | 25 |
+| SR | 10 % | 1732050807 | 8.03 | 7.15 | 11.1 | 23.4 | 32 |
+| SR | 10 % | 2236067977 | 9.47 | 7.77 | 12.3 | 19.7 | 36 |
+| SR | 10 % | 2718281828 | 6.39 | 7.15 | 11.1 | 29.6 | 32 |
+| SR | 10 % | 3141592653 | 6.15 | 6.68 | 10.2 | 31.1 | 29 |
 
-Mean and standard deviation over the seeds, next to the expected values of section 6.3 and the
-values the model gives for each run's own number of timeouts:
+Mean and standard deviation over the five seeds, next to the expected values of section 6.3:
 
-| Protocol | $p$ | Completion time | Goodput | Retransmission overhead | Link utilization |
-|----------|-----|-----------------|---------|-------------------------|------------------|
+| Protocol | $p$ | Time (s) | Expected (s) | Model, own timeouts (s) | Overhead (%) | Expected (%) | Timeouts | Expected |
+|----------|------|--------------|----------|----------|------------|----------|------------|----------|
+| SW | 0 % | 12.82 | 12.39 | 12.39 | 0.0 | 0.0 | 0.0 | 0.0 |
+| SW | 5 % | 17.35 ± 1.46 | 16.14 | 16.28 | 5.2 ± 1.6 | 5.0 | 14.0 ± 4.6 | 13.5 |
+| SW | 10 % | 23.06 ± 1.70 | 21.50 | 22.25 | 10.7 ± 1.3 | 10.0 | 30.8 ± 4.1 | 28.4 |
+| GBN | 0 % | 2.16 | 2.16 | 2.16 | 0.0 | 0.0 | 0.0 | 0.0 |
+| GBN | 5 % | 10.31 ± 3.39 | 13.89 | 12.01 | 40.0 ± 7.2 | 45.7 | 11.4 ± 3.0 | 13.5 |
+| GBN | 10 % | 32.17 ± 7.67 | 42.74 | 35.44 | 58.4 ± 3.2 | 64.0 | 23.4 ± 3.2 | 28.4 |
+| SR | 0 % | 2.17 | 2.16 | 2.16 | 0.0 | 0.0 | 0.0 | 0.0 |
+| SR | 5 % | 4.01 ± 0.88 | 4.26 | 4.34 | 5.2 ± 1.6 | 5.0 | 14.0 ± 4.6 | 13.5 |
+| SR | 10 % | 7.03 ± 1.72 | 6.60 | 6.96 | 10.7 ± 1.3 | 10.0 | 30.8 ± 4.1 | 28.4 |
 
-Plots: goodput against $p$ and retransmission overhead against $p$ for the three protocols, measured
-(mean and standard deviation) and expected.
+| Protocol | $p$ | Goodput (kbit/s) | Expected (kbit/s) | Utilization (%) | Expected (%) |
+|----------|------|---------------|----------|-------------|----------|
+| SW | 0 % | 163.6 | 169.3 | 16.6 | 17.1 |
+| SW | 5 % | 121.6 ± 9.8 | 130.0 | 11.7 ± 1.1 | 12.5 |
+| SW | 10 % | 91.3 ± 6.8 | 97.5 | 8.3 ± 0.7 | 8.9 |
+| GBN | 0 % | 969.3 | 970.1 | 98.1 | 98.1 |
+| GBN | 5 % | 233.7 ± 118.7 | 151.0 | 22.5 ± 11.8 | 14.5 |
+| GBN | 10 % | 68.1 ± 15.3 | 49.1 | 6.2 ± 1.4 | 4.5 |
+| SR | 0 % | 968.2 | 970.1 | 98.0 | 98.1 |
+| SR | 5 % | 543.3 ± 120.3 | 492.1 | 52.2 ± 12.4 | 47.3 |
+| SR | 10 % | 312.2 ± 73.1 | 318.0 | 28.3 ± 6.9 | 29.0 |
+
+![Completion time against the DATA loss probability: mean and standard deviation over the seeds
+(solid), and the model of section 6.2 (dashed).](../runs/exp2/plots/exp2-completion.png)
+
+![Goodput against the DATA loss probability.](../runs/exp2/plots/exp2-goodput.png)
+
+![Retransmission overhead against the DATA loss probability. Stop-and-Wait and Selective Repeat
+coincide.](../runs/exp2/plots/exp2-overhead.png)
+
+The RTO in force when a timer expired, from the `rto_update` and `timeout` events of the sender
+logs, next to the mean RTO at a timeout that the backoff model of section 6.2 gives
+($\bar R$):
+
+| Protocol | $p$ | Timeouts (all seeds) | Mean RTO at a timeout | $\bar R$ (model) | Timeouts at the 2 s maximum | Time spent in timeouts, per run |
+|----------|------|----------|---------|---------|----------|-----------|
+| SW       | 5 %  | 70  | 321 ms  | 278 ms  | 0 %  | 4.5 s  |
+| SW       | 10 % | 154 | 331 ms  | 320 ms  | 1 %  | 10.2 s |
+| GBN      | 5 %  | 57  | 673 ms  | 845 ms  | 7 %  | 7.7 s  |
+| GBN      | 10 % | 117 | 1242 ms | 1407 ms | 44 % | 29.1 s |
+| SR       | 5 %  | 70  | 352 ms  | 333 ms  | 1 %  | 4.9 s  |
+| SR       | 10 % | 154 | 375 ms  | 333 ms  | 1 %  | 11.6 s |
+
+For Selective Repeat the timers of several packets run at the same time, so the time in timeouts
+adds up to more than the completion time.
 
 ## 6.5 Interpretation
 
-*To be written after the runs: compare 6.4 with 6.3, protocol by protocol.*
+**Integrity.** Every file arrived intact at both loss rates. Stop-and-Wait and Selective Repeat lost
+exactly the same transmissions with the same seed: the emulator draws its decisions per datagram,
+and both protocols send the same sequence of datagrams, each lost packet once more. Their timeouts
+and overheads are therefore equal seed by seed, and the difference in their completion times is
+entirely the cost of a timeout in each protocol.
+
+**The ranking holds.** Selective Repeat is the fastest at both loss rates, and Go-Back-N, faster
+than Stop-and-Wait at 5 %, is slower than it at 10 %: 32.2 s against 23.1 s, as section 6.3
+predicted (42.7 s against 21.5 s).
+
+**Stop-and-Wait** takes 7 % longer than the expected value at both loss rates, and 4 to 7 % longer
+than the model with each run's own timeouts. About 0.44 s of this is the emulator's delay of about
+1.7 ms per round trip (section 10.3), which adds to every one of the 256 RTTs. The overhead equals
+$p$ to within the sampling noise (5.2 % and 10.7 %); these seeds lost slightly more than the
+average (14.0 and 30.8 timeouts against 13.5 and 28.4). The mean RTO at a timeout, 321 and 331 ms,
+is close to the model's 278 and 320 ms.
+
+**Selective Repeat** is within 6 % of the expected value (4.01 s against 4.26 s at 5 %, 7.03 s
+against 6.60 s at 10 %) and within 8 % of the model with its own timeouts. Its overhead equals $p$,
+because only lost packets are resent. Its RTO stays near the undoubled 333 ms, as the model assumes
+($c_ {\mathrm{SR}} \approx 0$): the packets after a lost one keep giving RTT samples, which undo the
+backoff at once.
+
+**Go-Back-N** behaves as the model describes, but less extremely:
+
+- The backoff chains are there. At 10 % the mean RTO at a timeout is 1.24 s (model 1.41 s), 44 % of
+  the timeouts wait the full 2 s, and 29.1 s of the 32.2 s are spent waiting for timers to expire:
+  pipelining no longer helps.
+- It had fewer timeouts than expected, 11.4 and 23.4 against 13.5 and 28.4. The model counts one
+  timeout for every lost transmission of the oldest packet, but when two packets of one window are
+  lost, the single timeout of the first resends the second too, so their losses share one timeout.
+  With fewer timeouts the completion time (10.3 s and 32.2 s) and the overhead (40.0 % and 58.4 %)
+  stay below the expected values (13.9 s and 42.7 s, 45.7 % and 64.0 %); the model with each run's
+  own counts is closer (12.0 s and 35.4 s).
+- The completion time varies the most between seeds, from 4.7 s to 13.3 s at 5 % and from 24.6 s to
+  43.6 s at 10 %, because a few long chains of timeouts dominate it. The seed with the fastest run at
+  5 % (3141592653) had only 6 timeouts.
+
+**Link utilization** follows from the completion times: the link carries the same 256 new packets
+in every run, so the utilization falls as the transfer grows longer, to 8 % for Stop-and-Wait, 28 %
+for Selective Repeat and 6 % for Go-Back-N at 10 % loss.
+
+In short: all three protocols pay one timeout per loss (fewer for Go-Back-N), and what differs is
+the cost of a timeout. Selective Repeat pays a short stall, Stop-and-Wait one RTO, and Go-Back-N a
+whole window of retransmissions and, above all, an RTO that its retransmissions keep doubled.

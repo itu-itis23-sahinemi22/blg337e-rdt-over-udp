@@ -140,7 +140,32 @@ report was made on the Linux file system.
 a socket receive buffer is full is lost outside the emulator's model and does not appear in its
 log. The emulator must therefore have a receive buffer that holds a whole window (section 3).
 
-## 10.4 Outside the scope of the design
+## 10.4 Robustness under heavier impairments
+
+The failure conditions above are rare at the impairment levels of the experiments. To check that the
+design holds under heavier ones, every impairment was also run at 10 %, twice the level of
+Experiment 4, in both directions (DATA loss and ACK loss in their own direction), and all of them at
+once at 3 % with 5 ms of jitter; each with the three protocols and three seeds, 54 runs
+(`scripts/run_all.sh robust`, `runs/robust/`, scenario files `scenarios/robust-*.conf`). Every run
+delivered the file intact, and both programs exited with status 0 in every run: no sender gave up.
+
+| Scenario | SW: time, timeouts | GBN: time, timeouts | SR: time, timeouts |
+|----------|--------------------|---------------------|--------------------|
+| DATA loss 10 % | 22.9 s, 28.7 | 31.3 s, 22.7 | 5.9 s, 28.7 |
+| ACK loss 10 % | 22.5 s, 29.0 | 2.16 s, 0 | 7.8 s, 29.0 |
+| Corruption 10 % | 37.8 s, 61.3 | 40.9 s, 28.3 | 15.6 s, 61.3 |
+| Reordering 10 % | 31.3 s, 53.3 | 47.8 s, 30.7 | 2.16 s, 0 |
+| Duplication 10 % | 12.8 s, 0 | 2.16 s, 0 | 2.16 s, 0 |
+| All at 3 %, jitter 5 ms | 34.2 s, 53.3 | 34.1 s, 24.3 | 10.2 s, 35.3 |
+
+Means over the three seeds. The pattern of Experiment 4 holds at twice the level: duplication is
+free for every protocol, ACK loss for Go-Back-N and reordering for Selective Repeat, and every other
+impairment costs about one timeout per impaired packet. Corruption in both directions at 10 % fails
+$1 - 0.9^2$ = 19 % of the exchanges, which makes it the most expensive case for Stop-and-Wait and
+Selective Repeat; Go-Back-N is slowest under reordering, where every held DATA packet costs it a
+window.
+
+## 10.5 Outside the scope of the design
 
 - The sender reads the whole file into memory, so the file size is limited by the memory available.
 - CRC-32 detects transmission errors, not deliberate changes: it detects every single-bit error and
