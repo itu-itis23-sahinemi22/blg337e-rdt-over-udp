@@ -68,6 +68,27 @@ def loss(protocol, p, w=16, tau=BASE_TAU):
             "utilization": N * (1 - p) * T / c, "timeouts": lost}
 
 
+def loss_given_counts(protocol, p, timeouts, link_packets, w=16, tau=BASE_TAU):
+    """Experiment 2: the completion time the loss model gives for the timeouts a run actually had,
+    instead of the expected N p / (1 - p). For Go-Back-N the link time is that of the DATA
+    transmissions that reached the link (sent minus dropped), instead of N (1 - p + W p)."""
+    prop = 2 * tau + TA
+    if protocol == "sw":
+        return N * rtt0(tau) + timeouts * mean_rto(1 - (1 - p) ** 2, rtt0(tau) + RTO_MIN)
+    if protocol == "sr":
+        return N * T + prop + timeouts * (w * T + RTO_MIN - (2 * w - 1) * T + 2 * prop)
+    if protocol == "gbn":
+        rbar = mean_rto(1 - (1 - p) ** w, w * T + RTO_MIN)
+        return link_packets * T + timeouts * (rbar - w * T + prop) + prop
+    raise ValueError(protocol)
+
+
+def steady_rtt(w, tau=BASE_TAU):
+    """Experiment 3: the RTT once the window is open, without jitter (section 7.2): RTT0, or
+    W T when the window holds more than one RTT of link time; the RTO is 200 ms above it."""
+    return max(w * T, rtt0(tau))
+
+
 def _row(cells):
     print("  ".join(f"{c:>12}" for c in cells))
 
