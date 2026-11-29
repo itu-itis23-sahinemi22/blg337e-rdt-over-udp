@@ -4,6 +4,7 @@
 #   make test     build and run every tests/*.c
 #   make smoke    end-to-end smoke test: the real sender and receiver over loopback
 #   make diagrams render docs/diagrams/*.dot to PNG (needs Graphviz: apt install graphviz)
+#   make spec     docs/protocol-specification.pdf from docs/protocol.md + docs/interfaces.md (needs pandoc, xelatex)
 #   make clean    remove build/ and bin/
 #
 # Extra flags can be passed without losing the required ones, e.g.
@@ -30,7 +31,7 @@ TEST_BIN   := $(TEST_SRC:tests/%.c=$(BUILD)/tests/%)
 
 COMPILE = $(CC) $(BASE_CPPFLAGS) $(CPPFLAGS) $(BASE_CFLAGS) $(CFLAGS)
 
-.PHONY: all test smoke diagrams clean
+.PHONY: all test smoke diagrams spec clean
 .SECONDARY:
 
 all: $(BINARIES)
@@ -61,7 +62,21 @@ DIAGRAMS := $(patsubst %.dot,%.png,$(wildcard docs/diagrams/*.dot))
 diagrams: $(DIAGRAMS)
 
 docs/diagrams/%.png: docs/diagrams/%.dot
-	dot -Tpng -Gdpi=150 -o $@ $<
+	dot -Tpng -Gdpi=300 -o $@ $<
+
+# the protocol specification as one PDF: the reasons (protocol.md) and the byte-level contract
+# (interfaces.md), with the state-machine diagrams
+SPEC_PDF := docs/protocol-specification.pdf
+PDF_FLAGS := --pdf-engine=xelatex --toc -V geometry:margin=2.2cm -V fontsize=10pt \
+	-V mainfont="DejaVu Serif" -V sansfont="DejaVu Sans" -V monofont="DejaVu Sans Mono" \
+	-V mathfont="DejaVu Math TeX Gyre" --include-in-header=docs/pdf-header.tex
+
+spec: $(SPEC_PDF)
+
+$(SPEC_PDF): docs/protocol.md docs/interfaces.md docs/pdf-header.tex $(DIAGRAMS)
+	pandoc docs/protocol.md docs/interfaces.md -o $@ $(PDF_FLAGS) --resource-path=docs \
+		-M title="BLG 337E Project 1: Protocol Specification" \
+		-M subtitle="Reliable data transfer over UDP: Stop-and-Wait, Go-Back-N, Selective Repeat"
 
 clean:
 	rm -rf $(BUILD) $(BIN)

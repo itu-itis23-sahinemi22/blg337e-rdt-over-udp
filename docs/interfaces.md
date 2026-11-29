@@ -2,8 +2,8 @@
 
 This document fixes the interfaces between the three programs: the packet format they exchange,
 what acknowledgments mean, how a transfer ends, and how each program is started.
-Sections 1–5 (sender and receiver) belong to #1, sections 6–7 (logs, emulator, scenarios) to #2.
-Any change to this file goes through an issue that both of us approve (see CONTRIBUTING.md).
+Sections 1–5 cover the sender and the receiver; sections 6–7 cover the logs, the emulator and its
+scenario files.
 
 ## 1. Overview
 
@@ -33,7 +33,7 @@ Every datagram is one packet: a fixed 12-byte header followed by the payload.
 ### 2.1 Byte layout
 
 | Offset | Size | Field     | Meaning                                                        |
-|-------:|-----:|-----------|----------------------------------------------------------------|
+|------|-----|-------|-----------------------------------------------------|
 | 0      | 1    | `type`    | Packet type                                                    |
 | 1      | 1    | `flags`   | Bit flags                                                      |
 | 2      | 2    | `len`     | Payload length in bytes                                        |
@@ -95,7 +95,7 @@ own offsets.
 **`type`**
 
 | Value | Name   | Sent by  |
-|------:|--------|----------|
+|-----|------|--------|
 | 1     | `DATA` | sender   |
 | 2     | `ACK`  | receiver |
 
@@ -110,7 +110,7 @@ subject to the same impairments in the emulator (data loss, corruption, duplicat
 **`flags`**
 
 | Bit | Mask   | Name   | Meaning |
-|----:|--------|--------|---------|
+|----|------|------|----------------------------------------------------------------------|
 | 0   | `0x01` | `RETX` | Set by the sender when this DATA packet is a retransmission. **For analysis only:** it lets the emulator's log tell new data from retransmitted data, which the link-utilization metric needs; sequence numbers cannot, because they wrap modulo 2^k. The protocol never reads this bit; in particular the receiver must not use it to decide whether a packet is new. |
 | 1   | `0x02` | `LAST` | Set on the DATA packet that carries the end of the file, including every retransmission of it. See section 4. |
 | 2–7 | —      | —      | Reserved: sent as 0, ignored on receipt. |
@@ -166,7 +166,7 @@ The receiver answers DATA packets with ACK packets (`type = ACK`, `flags = 0`, `
 What the acknowledgment number `num` means depends on the protocol, which both ends get from `-p`:
 
 | Protocol         | `num` in an ACK                         | Meaning                                                       |
-|------------------|-----------------------------------------|---------------------------------------------------------------|
+|----------------|-----------------------------------------|-----------------------------------------------------------------|
 | Stop-and-Wait    | sequence number of the packet received  | "I have packet `num`."                                        |
 | Go-Back-N        | next sequence number the receiver expects | "I have every packet before `num`; send `num` next." (cumulative) |
 | Selective Repeat | sequence number of the packet received  | "I have packet `num`." (individual)                           |
@@ -258,7 +258,7 @@ A transfer ends with the `LAST` flag. There are no separate connection set-up or
 ### 4.3 Edge cases
 
 | Case                                         | What happens                                                         |
-|----------------------------------------------|----------------------------------------------------------------------|
+|-----------------------------------------------|------------------------------------------------------------------|
 | File size is a multiple of the max payload   | The last packet is full and carries `LAST`; no extra empty packet.   |
 | Empty file                                   | One DATA packet with `len = 0` and `LAST`.                           |
 | `LAST` arrives before earlier packets (SR)   | Buffered; the file is complete only when it is delivered in order.   |
@@ -286,7 +286,7 @@ only the required options is a baseline run.
 ### 5.1 Options
 
 | Option | Sender                                   | Receiver                    | Default       |
-|--------|------------------------------------------|-----------------------------|---------------|
+|------|---------------------------------------------------------------|-----------------------|--------|
 | `-p`   | Protocol: `sw`, `gbn` or `sr`            | Same                        | required      |
 | `-w`   | Window size `W`                          | Same                        | 16            |
 | `-k`   | Sequence-number width in bits            | Same                        | 7             |
@@ -302,17 +302,17 @@ only the required options is a baseline run.
 `-p`, `-w` and `-k` must be the same on both ends. The protocol does not check this; the run
 scripts do.
 
-The sender estimates its retransmission timeout from RTT samples as in RFC 6298 (#13), with
+The sender estimates its retransmission timeout from RTT samples as in RFC 6298, with
 `RTO = SRTT + max(-r, 4 · RTTVAR)`: like Linux, it uses the minimum in place of the clock
 granularity, so the RTO always stays at least `-r` above the smoothed RTT. The RTO starts at 1 s,
 or at `-r` if that is larger, is at most 2 s, and doubles on every timeout until the next sample. Only packets that were never
-retransmitted give samples (Karn's rule). The protocol specification (#24) gives the reasons for
+retransmitted give samples (Karn's rule). The protocol specification (`docs/protocol.md`) gives the reasons for
 these values. The 2 s maximum is what sets the default of `-q` (4.2).
 
 ### 5.2 Allowed values
 
 | Option | Allowed values | Notes |
-|--------|----------------|-------|
+|------|-----------------|----------------------------------------------------------------------|
 | `-p`   | `sw`, `gbn`, `sr` | |
 | `-w`   | `1 ≤ W ≤ 2^k`  | Ignored with `-p sw`, where the window is always 1. Above the safe limit (`2^k − 1` for `gbn`, `2^(k−1)` for `sr`) the program prints a warning, logs it, and **still runs**, so that Experiment 5 can show the failure. |
 | `-k`   | `3 ≤ k ≤ 8`    | |
@@ -328,7 +328,7 @@ exits with status 2.
 ### 5.3 Exit status
 
 | Status | Meaning |
-|-------:|---------|
+|------|----------------------------------------------------------------------|
 | 0      | Success. Sender: every packet acknowledged. Receiver: file complete and linger time over. |
 | 1      | The transfer failed. Sender: gave up after `-x` retransmissions of one packet (4.1). Receiver: `-q` ms of silence before the file was complete (4.2). |
 | 2      | Invalid arguments, a set-up error such as an unreadable input file or a socket that cannot be opened, or a system error during the run, such as an output or log file that cannot be written. |
@@ -370,7 +370,7 @@ ts_us,component,event,type,num,len,flags,info
 ```
 
 | Field | Description |
-|---|---|
+|---------|-------------------------------------|
 | ts_us | Monotonic timestamp in microseconds |
 | component | sender, receiver or emulator |
 | event | Name of the recorded event |
@@ -386,7 +386,7 @@ The total packet size is the payload length plus the 12-byte header.
 ### 6.1 Sender events
 
 | Event | Description |
-|---|---|
+|-----------|------------------------------------------------|
 | start | Sender initialized |
 | send | New DATA packet sent |
 | retx | DATA packet retransmitted |
@@ -405,7 +405,7 @@ The total packet size is the payload length plus the 12-byte header.
 ### 6.2 Receiver events
 
 | Event | Description |
-|-------|-------------|
+|--------|------------------------------------------------|
 | start | Receiver initialized |
 | recv | Valid DATA packet received |
 | ack | ACK packet sent |
@@ -423,7 +423,7 @@ The total packet size is the payload length plus the 12-byte header.
 ### 6.3 Emulator events
 
 | Event | Description |
-|-------|-------------|
+|---------|-----------------------------------|
 | start | Emulator initialized |
 | recv | Datagram received |
 | enqueue | Packet added to a queue |
@@ -553,7 +553,7 @@ with status 2.
 ### 7.3 Configuration parameters
 
 | Parameter | Baseline | Allowed values |
-|-----------|----------|----------------|
+|----------------|-------------------------|-----------------------|
 | listen_port | 9001 | 1-65535 |
 | receiver_port | 9002 | 1-65535 |
 | log_path | runs/scratch/emulator.log | Writable file path |
@@ -652,7 +652,7 @@ configuration file.
 
 
 | Syntax | Behavior |
-|--------|----------|
+|--------------------------------|----------------------------------|
 | `drop <direction> <index>` | Drop the selected packet |
 | `corrupt <direction> <index>` | Flip one random bit |
 | `duplicate <direction> <index>` | Duplicate the selected packet |
@@ -676,7 +676,7 @@ sequence-number failures in Experiment 5.
 ### 7.6 Exit status
 
 | Status | Meaning |
-|--------|---------|
+|------|-------------------------------------|
 | 0 | Normal shutdown |
 | 2 | Invalid configuration or system error |
 
