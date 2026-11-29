@@ -18,6 +18,21 @@
 #include <ctype.h>
 #include <inttypes.h>
 
+typedef enum {
+    ACTION_DROP,
+    ACTION_CORRUPT,
+    ACTION_DUPLICATE,
+    ACTION_REORDER,
+    ACTION_DELAY
+} action_type_t;
+
+typedef struct {
+    action_type_t type;
+    bool is_ack;
+    uint64_t index;
+    uint32_t delay_ms;
+} scenario_action_t;
+
 typedef struct {
     uint64_t rate_bps;
     uint32_t queue_capacity;
@@ -36,7 +51,12 @@ typedef struct {
     uint32_t seed;
     direction_config_t data;
     direction_config_t ack;
+    scenario_action_t *actions;
+    size_t action_count;
+    size_t action_capacity;
 } emulator_config_t;
+
+
 
 typedef struct queued_packet {
     uint8_t *bytes;
@@ -52,6 +72,7 @@ typedef struct queued_packet {
     uint64_t tx_end_us;
     uint64_t arrival_us;
     int64_t jitter_us;
+    uint64_t extra_delay_us;
     bool duplicate;
     bool reorder;
     struct queued_packet *next;
@@ -81,6 +102,7 @@ typedef struct {
     bool duplication;
     bool reordering;
     double jitter;
+    uint64_t extra_delay_us;
     uint32_t corrupt_bit;
 } impairment_decisions_t;
 
@@ -89,7 +111,7 @@ static volatile sig_atomic_t running = 1;
 static impairment_decisions_t draw_impairments(
     direction_state_t *state)
 {
-    impairment_decisions_t decisions;
+    impairment_decisions_t decisions = {0};
 
     decisions.loss =
         prng_chance(&state->rng, state->config.loss);
@@ -108,6 +130,43 @@ static impairment_decisions_t draw_impairments(
     decisions.corrupt_bit = prng_next(&state->rng);
 
     return decisions;
+}
+
+static void apply_actions(const emulator_config_t *config, const direction_state_t *state, impairment_decisions_t *decisions)
+{
+    bool is_ack = strcmp(state->name, "ack") == 0;
+
+    for (size_t i = 0; i < config->action_count; i++) {
+
+        const scenario_action_t *action = &config->actions[i];
+
+        if (action->is_ack != is_ack || action->index != state->received_count) {
+            continue;
+        }
+
+        switch (action->type) {
+            case ACTION_DROP:
+                decisions->loss = true;
+                break;
+
+            case ACTION_CORRUPT:
+                decisions->corruption = true;
+                break;
+
+            case ACTION_DUPLICATE:
+                decisions->duplication = true;
+                break;
+
+            case ACTION_REORDER:
+                decisions->reordering = true;
+                break;
+
+            case ACTION_DELAY:
+                decisions->extra_delay_us +=
+                    (uint64_t)action->delay_ms * 1000ULL;
+                break;
+        }
+    }
 }
 
 static char *trim(char *str)
@@ -224,6 +283,7 @@ static bool set_direction_config(
     return false;
 }
 
+
 static bool set_config_value(
     emulator_config_t *config,
     const char *key,
@@ -279,6 +339,86 @@ static bool set_config_value(
     }
 
     return false;
+}
+
+static bool add_action(emulator_config_t *config, scenario_action_t action)
+{
+    if (config->action_count == config->action_capacity) {
+
+        size_t new_capacity = config->action_capacity == 0 ? 8 : config->action_capacity * 2;
+
+        scenario_action_t *new_actions = realloc(config->actions, new_capacity * sizeof(scenario_action_t));
+
+        if (new_actions == NULL) {
+            return false;
+        }
+
+        config->actions = new_actions;
+        config->action_capacity = new_capacity;
+    }
+
+    config->actions[config->action_count] = action;
+    config->action_count++;
+
+    return true;
+}
+
+static bool parse_action(emulator_config_t *config, char *text)
+{
+    char *saveptr = NULL;
+
+    char *type = strtok_r(text, " \t", &saveptr);
+    char *direction = strtok_r(NULL, " \t", &saveptr);
+    char *index = strtok_r(NULL, " \t", &saveptr);
+    char *delay = strtok_r(NULL, " \t", &saveptr);
+    char *extra = strtok_r(NULL, " \t", &saveptr);
+
+    if (type == NULL || direction == NULL || index == NULL || extra != NULL) {
+        return false;
+    }
+
+    scenario_action_t action = {0};
+
+    if (strcmp(type, "drop") == 0) {
+        action.type = ACTION_DROP;
+    } else if (strcmp(type, "corrupt") == 0) {
+        action.type = ACTION_CORRUPT;
+    } else if (strcmp(type, "duplicate") == 0) {
+        action.type = ACTION_DUPLICATE;
+    } else if (strcmp(type, "reorder") == 0) {
+        action.type = ACTION_REORDER;
+    } else if (strcmp(type, "delay") == 0) {
+        action.type = ACTION_DELAY;
+    } else {
+        return false;
+    }
+
+    if (strcmp(direction, "data") == 0) {
+        action.is_ack = false;
+    } else if (strcmp(direction, "ack") == 0) {
+        action.is_ack = true;
+    } else {
+        return false;
+    }
+
+    if (!parse_uint(index, 1, UINT64_MAX, &action.index)) {
+        return false;
+    }
+
+    if (action.type == ACTION_DELAY) {
+        uint64_t value;
+
+        if (delay == NULL || !parse_uint(delay, 0, UINT32_MAX, &value)) {
+            return false;
+        }
+
+        action.delay_ms = (uint32_t)value;
+
+    } else if (delay != NULL) {
+        return false;
+    }
+
+    return add_action(config, action);
 }
 
 static bool load_config(const char *path,
@@ -338,10 +478,13 @@ static bool load_config(const char *path,
         char *separator = strchr(text, '=');
 
         if (separator == NULL) {
-            fprintf(stderr, "Invalid line %u\n",
-                    line_number);
-            fclose(file);
-            return false;
+            if (!parse_action(config, text)) {
+                fprintf(stderr, "Invalid action at line %u\n", line_number);
+                fclose(file);
+                return false;
+            }
+        
+            continue;
         }
 
         *separator = '\0';
@@ -517,6 +660,32 @@ static queued_packet_t* queue_pop(packet_queue_t *queue)
     return packet;
 }
 
+static void queue_insert_sorted(packet_queue_t *queue, queued_packet_t *packet)
+{
+    queued_packet_t *current = queue->head;
+    queued_packet_t *previous = NULL;
+
+    while (current != NULL &&current->arrival_us <= packet->arrival_us) {
+
+        previous = current;
+        current = current->next;
+    }
+
+    packet->next = current;
+
+    if (previous == NULL) {
+        queue->head = packet;
+    } else {
+        previous->next = packet;
+    }
+
+    if (current == NULL) {
+        queue->tail = packet;
+    }
+
+    queue->count++;
+}
+
 static void queue_clear(packet_queue_t *queue)
 {
     while (queue->head != NULL) {
@@ -571,11 +740,13 @@ static void finish_transmission(direction_state_t *state, uint64_t now)
     
         state->last_arrival_us = packet->arrival_us;
 
+        packet->arrival_us += packet->extra_delay_us;
+
         log_packet("tx_end", state, packet, NULL,0);
 
         state->transmitting = NULL;
-
-        queue_push(&state->propagating, packet);
+        
+        queue_insert_sorted(&state->propagating, packet);
 
         start_transmission(state, finished_at);
 
@@ -671,7 +842,8 @@ static bool receive_packet(
     const struct sockaddr_in *receiver_addr,
     struct sockaddr_in *sender_addr,
     bool *sender_known,
-    uint64_t *next_id)
+    uint64_t *next_id,
+    const emulator_config_t *config)
 {
     uint8_t buffer[MAX_PKT];
 
@@ -744,6 +916,7 @@ static bool receive_packet(
     finish_transmission(state, now);
 
     impairment_decisions_t decisions = draw_impairments(state);
+    apply_actions(config, state, &decisions);
 
     if (decisions.loss) {
         log_packet("drop", state, packet, "loss",0);
@@ -769,6 +942,8 @@ static bool receive_packet(
     );
     packet->duplicate = decisions.duplication;
     packet->reorder = decisions.reordering;
+    packet->extra_delay_us = decisions.extra_delay_us;
+
     queue_push(&state->waiting, packet);
     log_packet("enqueue", state, packet, NULL,0);
     start_transmission(state, now);
@@ -872,21 +1047,25 @@ int main(int argc, char **argv)
     emulator_config_t config = {0};
 
     if (!load_config(argv[1], &config)) {
+        free(config.actions);
         return 2;
     }
 
     if (!setup_signals()) {
+        free(config.actions);
         return 2;
     }
 
     int fd = udp_open(config.listen_port);
 
     if (fd < 0) {
+        free(config.actions);
         perror("udp_open");
         return 2;
     }
 
     if (log_open(config.log_path, "emulator") != 0) {
+        free(config.actions);
         perror("log_open");
         close(fd);
         return 2;
@@ -976,7 +1155,7 @@ int main(int argc, char **argv)
             finish_transmission(&data, now);
             finish_transmission(&ack, now);
            
-            if (!receive_packet(fd, &data, &ack, &receiver_addr, &sender_addr, &sender_known, &next_id)) {
+            if (!receive_packet(fd, &data, &ack, &receiver_addr, &sender_addr, &sender_known, &next_id, &config)) {
                 exit_code = 2;
                 break;
             }
@@ -999,5 +1178,8 @@ int main(int argc, char **argv)
         perror("log_close");
         exit_code = 2;
     }
+
+    free(config.actions);
+
     return exit_code;
 }

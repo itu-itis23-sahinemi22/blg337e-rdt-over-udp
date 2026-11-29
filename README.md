@@ -220,7 +220,8 @@ through the emulator and checks what comes out.
 seed |
 | `test_probability()` | `probability_test.conf` | observed packet loss rate with 1000 DATA packets |
 Start a fresh emulator with the test's scenario, then run the test in a second terminal:
-
+| `test_actions()` | `actions_test.conf` | scripted DATA loss, corruption, duplication, reordering and extra delay |
+| `test_ack_actions()` | `ack_actions_test.conf` | scripted ACK loss and duplication |
 ```sh
 make
 mkdir -p runs/scratch
@@ -239,6 +240,14 @@ No queue overflow occurred.
 Individual impairment tests were performed in the DATA direction.
 Both directions share the same impairment implementation
 but use independent configurations and PRNG states.
+
+Scripted action tests verified packet-specific impairments,
+including a 50 ms extra delay without delaying subsequent packets.
+
+Eight invalid action configurations were rejected with
+the correct line number and exit status 2.
+
+The baseline FIFO regression test also passed.
 
 ## 7. Repository layout
 
