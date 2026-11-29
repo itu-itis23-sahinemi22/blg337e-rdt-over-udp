@@ -547,5 +547,105 @@ def test_probability():
         sender.close()
         receiver.close()
 
+def test_actions():
+    sender = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    receiver = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+    receiver.bind((HOST, 9002))
+    receiver.settimeout(1.0)
+
+    packets = [
+        create_packet(TYPE_DATA, i, b"A" * 1024)
+        for i in range(12)
+    ]
+
+    for packet in packets:
+        sender.sendto(packet, (HOST, 9001))
+
+    received = []
+
+    while True:
+        try:
+            raw, addr = receiver.recvfrom(MAX_PKT)
+
+            assert addr == (HOST, 9001)
+
+            received.append(raw)
+
+        except socket.timeout:
+            break
+
+    expected = [0, 1, 3, 4, 5, 6, 6, 8, 7, 10, 11, 9]
+
+    assert len(received) == len(expected)
+
+    for raw, num in zip(received, expected):
+
+        original = packets[num]
+
+        if num == 4:
+            assert len(raw) == len(original)
+
+            different_bits = sum(
+                (a ^ b).bit_count()
+                for a, b in zip(raw, original)
+            )
+
+            assert different_bits == 1
+
+        else:
+            assert raw == original
+
+    print("Received order:", expected)
+    print("All scripted action tests passed")
+
+    sender.close()
+    receiver.close()
+
+def test_ack_actions():
+    sender = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    receiver = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+
+    sender.settimeout(1.0)
+    receiver.settimeout(1.0)
+    receiver.bind((HOST, 9002))
+
+    # Register sender address
+    packet = create_packet(TYPE_DATA, 0, b"A" * 1024)
+    sender.sendto(packet, (HOST, 9001))
+
+    raw, addr = receiver.recvfrom(MAX_PKT)
+    assert raw == packet
+
+    # Send 6 ACK packets
+    packets = [
+        create_packet(TYPE_ACK, i, b"")
+        for i in range(6)
+    ]
+
+    for packet in packets:
+        receiver.sendto(packet, (HOST, 9001))
+
+    received = []
+
+    while True:
+        try:
+            raw, addr = sender.recvfrom(MAX_PKT)
+            assert addr == (HOST, 9001)
+            received.append(raw)
+
+        except socket.timeout:
+            break
+
+    expected = [0, 1, 3, 4, 4, 5]
+
+    assert received == [packets[i] for i in expected]
+
+    print("Received ACK order:", expected)
+    print("ACK action test passed")
+
+    sender.close()
+    receiver.close()
+
 if __name__ == "__main__":
-    test_duplication()
+    test_fifo()
