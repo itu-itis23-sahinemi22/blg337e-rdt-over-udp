@@ -123,6 +123,19 @@ larger.
 left is rounded up, so a timer fires up to 1 ms late. All three programs run on one machine and
 share its CPU, so every measured RTT also contains a little scheduling delay.
 
+The emulator's timers wait the same way, and this one is visible in the results. It forwards a
+packet when its scheduled arrival time has passed, after a `poll()` whose timeout is rounded up to
+the next millisecond, so it forwards every packet a little late and never early: in Experiment 1
+each DATA packet about 1.0 ms and each ACK about 0.6 ms after its scheduled arrival. A packet that
+finds the link idle is thus acknowledged about 1.7 ms later than $\mathit{RTT}_ 0$ = 48.384 ms. A
+transfer limited by the RTT, Stop-and-Wait and windows of up to 4 packets at the baseline, takes
+3.3 to 3.7 % longer than the model; a transfer limited by the link, $W \ge 8$, matches it to
+0.1 %, because the emulator schedules each transmission from the end of the previous one, not from
+the moment it gets to it. The share of the delay shrinks as the RTT grows: about 0.4 % of the RTT at
+200 ms. Measuring on a clone in the Windows file system under WSL made it larger still, 5.5 %
+instead of 3.6 % for Stop-and-Wait, because writing the logs there is slower; every run of this
+report was made on the Linux file system.
+
 **Bursts and socket buffers.** A sender sends its whole window at once. A packet dropped because
 a socket receive buffer is full is lost outside the emulator's model and does not appear in its
 log. The emulator must therefore have a receive buffer that holds a whole window (section 3).
