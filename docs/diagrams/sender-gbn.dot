@@ -1,0 +1,19 @@
+// Go-Back-N sender, gbn_run() in src/sender.c (docs/protocol.md 4.4)
+digraph sender_gbn {
+    rankdir=LR; ranksep=1.3; nodesep=0.6; pad=0.2;
+    node [shape=box, style=rounded, fontname="DejaVu Sans", fontsize=11];
+    edge [fontname="DejaVu Sans", fontsize=9];
+
+    start [shape=point, width=0.12];
+    run [label="Sending\npackets base … next − 1 outstanding,\none timer for base"];
+    done [label="Done\nexit 0", peripheries=2];
+    gave_up [label="Gave up\nexit 1", peripheries=2];
+
+    start -> run [label="base = 0,\lnext = 0\l"];
+    run -> run [tailport=n, headport=n,
+        label="next < n and next − base < W /\l   send packet next; start the timer if next = base;\l   next = next + 1\l"];
+    run -> run [tailport=s, headport=s,
+        label="• ACK a that acknowledges m = d(a, seq(base)) new packets,\l   1 ≤ m ≤ next − base, base + m < n /\l   base = base + m; RTT sample of packet base − 1 if sent once;\l   restart the timer if packets are outstanding\l• ACK that acknowledges nothing new, or an invalid datagram /\l   ignore it\l• timeout, retx(base) < x /\l   resend base … next − 1; double the RTO; restart the timer\l"];
+    run -> done [label="ACK that\lmakes base = n\l"];
+    run -> gave_up [label="timeout,\lretx(base) = x\l"];
+}

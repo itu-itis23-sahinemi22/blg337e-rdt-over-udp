@@ -1,0 +1,19 @@
+// Selective Repeat sender, sr_run() in src/sender.c (docs/protocol.md 4.5)
+digraph sender_sr {
+    rankdir=LR; ranksep=1.3; nodesep=0.6; pad=0.2;
+    node [shape=box, style=rounded, fontname="DejaVu Sans", fontsize=11];
+    edge [fontname="DejaVu Sans", fontsize=9];
+
+    start [shape=point, width=0.12];
+    run [label="Sending\npackets base … next − 1 outstanding,\na timer for each unacknowledged one"];
+    done [label="Done\nexit 0", peripheries=2];
+    gave_up [label="Gave up\nexit 1", peripheries=2];
+
+    start -> run [label="base = 0,\lnext = 0\l"];
+    run -> run [tailport=n, headport=n,
+        label="next < n and next − base < W /\l   send packet next; start its timer; next = next + 1\l"];
+    run -> run [tailport=s, headport=s,
+        label="• ACK for an outstanding, unacknowledged packet j, base stays < n /\l   mark j acknowledged; RTT sample if j was sent once;\l   slide base past the acknowledged packets at its start\l• ACK for a packet outside base … next − 1 or already acknowledged,\l   or an invalid datagram / ignore it\l• timer of packet j expires, retx(j) < x\l   (j: the unacknowledged packet sent longest ago) /\l   resend packet j; double the RTO; restart its timer\l"];
+    run -> done [label="ACK that\lmakes base = n\l"];
+    run -> gave_up [label="timeout of\lpacket j,\lretx(j) = x\l"];
+}

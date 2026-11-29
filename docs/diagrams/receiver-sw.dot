@@ -1,0 +1,25 @@
+// Stop-and-Wait receiver, sw_on_data() and run() in src/receiver.c (docs/protocol.md 6, 7)
+digraph receiver_sw {
+    rankdir=LR; ranksep=1.5; nodesep=0.7; pad=0.2;
+    node [shape=box, style=rounded, fontname="DejaVu Sans", fontsize=11];
+    edge [fontname="DejaVu Sans", fontsize=9];
+
+    start [shape=point, width=0.12];
+    idle [label="Wait for the\nfirst datagram\n(no time limit)"];
+    recv [label="Receiving\nexpecting seq e"];
+    complete [label="Complete, lingering\nfile closed"];
+    exit0 [label="exit 0", peripheries=2];
+    exit1 [label="exit 1", peripheries=2];
+
+    start -> idle [label="e = 0"];
+    idle -> recv [label="a datagram arrives /\lhandle it as in Receiving\l"];
+    recv -> recv [tailport=n, headport=n,
+        label="DATA seq = e without LAST /\ldeliver, ACK seq, e = e + 1\l"];
+    recv -> recv [tailport=s, headport=s,
+        label="• DATA seq ≠ e (a duplicate) / discard; ACK seq\l• invalid datagram / drop, no reply\l"];
+    recv -> complete [label="DATA seq = e with LAST /\ldeliver, close the file, ACK seq\l"];
+    complete -> complete [tailport=n, headport=n,
+        label="any DATA / discard, ACK seq\l"];
+    complete -> exit0 [label="-q ms without\la datagram\l"];
+    recv -> exit1 [label="-q ms without a datagram\l(the sender gave up)\l"];
+}
