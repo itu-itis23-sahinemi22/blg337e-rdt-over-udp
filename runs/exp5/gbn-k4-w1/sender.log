@@ -1,0 +1,1074 @@
+ts_us,component,event,type,num,len,flags,info
+17363240653,sender,start,,,,,proto=gbn w=1 k=4 m=1024 port=9001 local_port=55245 min_rto_ms=200 max_rto_ms=2000 max_retx=20 bytes=262144 packets=256 file=data/test.bin
+17363240660,sender,rto_update,,,,,rto_us=1000000 srtt_us=0 rttvar_us=0 reason=init
+17363240709,sender,send,data,0,1024,0,
+17364241771,sender,timeout,data,0,1024,0,retx=0 outstanding=1
+17364241821,sender,retx,data,0,1024,1,
+17364241822,sender,rto_update,,,,,rto_us=2000000 srtt_us=0 rttvar_us=0 reason=backoff
+17366243879,sender,timeout,data,0,1024,0,retx=1 outstanding=1
+17366243928,sender,retx,data,0,1024,1,
+17366243929,sender,rto_update,,,,,rto_us=2000000 srtt_us=0 rttvar_us=0 reason=backoff
+17368246285,sender,timeout,data,0,1024,0,retx=2 outstanding=1
+17368246338,sender,retx,data,0,1024,1,
+17368246339,sender,rto_update,,,,,rto_us=2000000 srtt_us=0 rttvar_us=0 reason=backoff
+17370248421,sender,timeout,data,0,1024,0,retx=3 outstanding=1
+17370248473,sender,retx,data,0,1024,1,
+17370248473,sender,rto_update,,,,,rto_us=2000000 srtt_us=0 rttvar_us=0 reason=backoff
+17372250685,sender,timeout,data,0,1024,0,retx=4 outstanding=1
+17372250731,sender,retx,data,0,1024,1,
+17372250732,sender,rto_update,,,,,rto_us=2000000 srtt_us=0 rttvar_us=0 reason=backoff
+17374252990,sender,timeout,data,0,1024,0,retx=5 outstanding=1
+17374253051,sender,retx,data,0,1024,1,
+17374253052,sender,rto_update,,,,,rto_us=2000000 srtt_us=0 rttvar_us=0 reason=backoff
+17376255269,sender,timeout,data,0,1024,0,retx=6 outstanding=1
+17376255335,sender,retx,data,0,1024,1,
+17376255336,sender,rto_update,,,,,rto_us=2000000 srtt_us=0 rttvar_us=0 reason=backoff
+17378257715,sender,timeout,data,0,1024,0,retx=7 outstanding=1
+17378257771,sender,retx,data,0,1024,1,
+17378257771,sender,rto_update,,,,,rto_us=2000000 srtt_us=0 rttvar_us=0 reason=backoff
+17380259977,sender,timeout,data,0,1024,0,retx=8 outstanding=1
+17380260039,sender,retx,data,0,1024,1,
+17380260040,sender,rto_update,,,,,rto_us=2000000 srtt_us=0 rttvar_us=0 reason=backoff
+17382262392,sender,timeout,data,0,1024,0,retx=9 outstanding=1
+17382262443,sender,retx,data,0,1024,1,
+17382262444,sender,rto_update,,,,,rto_us=2000000 srtt_us=0 rttvar_us=0 reason=backoff
+17384264793,sender,timeout,data,0,1024,0,retx=10 outstanding=1
+17384264842,sender,retx,data,0,1024,1,
+17384264843,sender,rto_update,,,,,rto_us=2000000 srtt_us=0 rttvar_us=0 reason=backoff
+17386267176,sender,timeout,data,0,1024,0,retx=11 outstanding=1
+17386267227,sender,retx,data,0,1024,1,
+17386267228,sender,rto_update,,,,,rto_us=2000000 srtt_us=0 rttvar_us=0 reason=backoff
+17388269259,sender,timeout,data,0,1024,0,retx=12 outstanding=1
+17388269303,sender,retx,data,0,1024,1,
+17388269304,sender,rto_update,,,,,rto_us=2000000 srtt_us=0 rttvar_us=0 reason=backoff
+17390271579,sender,timeout,data,0,1024,0,retx=13 outstanding=1
+17390271639,sender,retx,data,0,1024,1,
+17390271640,sender,rto_update,,,,,rto_us=2000000 srtt_us=0 rttvar_us=0 reason=backoff
+17392273915,sender,timeout,data,0,1024,0,retx=14 outstanding=1
+17392273971,sender,retx,data,0,1024,1,
+17392273972,sender,rto_update,,,,,rto_us=2000000 srtt_us=0 rttvar_us=0 reason=backoff
+17394276368,sender,timeout,data,0,1024,0,retx=15 outstanding=1
+17394276429,sender,retx,data,0,1024,1,
+17394276430,sender,rto_update,,,,,rto_us=2000000 srtt_us=0 rttvar_us=0 reason=backoff
+17394325922,sender,ack,ack,1,0,0,acked=1
+17394325940,sender,send,data,1,1024,0,
+17394375326,sender,ack,ack,2,0,0,acked=1
+17394375328,sender,rtt_sample,data,1,1024,0,rtt_us=49386
+17394375328,sender,rto_update,,,,,rto_us=249386 srtt_us=49386 rttvar_us=24693 reason=sample
+17394375345,sender,send,data,2,1024,0,
+17394428634,sender,ack,ack,3,0,0,acked=1
+17394428636,sender,rtt_sample,data,2,1024,0,rtt_us=53288
+17394428636,sender,rto_update,,,,,rto_us=249873 srtt_us=49873 rttvar_us=19495 reason=sample
+17394428652,sender,send,data,3,1024,0,
+17394478692,sender,ack,ack,4,0,0,acked=1
+17394478694,sender,rtt_sample,data,3,1024,0,rtt_us=50040
+17394478695,sender,rto_update,,,,,rto_us=249893 srtt_us=49893 rttvar_us=14663 reason=sample
+17394478710,sender,send,data,4,1024,0,
+17394528718,sender,ack,ack,5,0,0,acked=1
+17394528720,sender,rtt_sample,data,4,1024,0,rtt_us=49980
+17394528720,sender,rto_update,,,,,rto_us=249903 srtt_us=49903 rttvar_us=11019 reason=sample
+17394528734,sender,send,data,5,1024,0,
+17394578068,sender,ack,ack,6,0,0,acked=1
+17394578070,sender,rtt_sample,data,5,1024,0,rtt_us=49332
+17394578070,sender,rto_update,,,,,rto_us=249831 srtt_us=49831 rttvar_us=8407 reason=sample
+17394578085,sender,send,data,6,1024,0,
+17394628764,sender,ack,ack,7,0,0,acked=1
+17394628766,sender,rtt_sample,data,6,1024,0,rtt_us=50678
+17394628767,sender,rto_update,,,,,rto_us=249936 srtt_us=49936 rttvar_us=6517 reason=sample
+17394628784,sender,send,data,7,1024,0,
+17394678914,sender,ack,ack,8,0,0,acked=1
+17394678916,sender,rtt_sample,data,7,1024,0,rtt_us=50129
+17394678916,sender,rto_update,,,,,rto_us=249960 srtt_us=49960 rttvar_us=4936 reason=sample
+17394678930,sender,send,data,8,1024,0,
+17394729334,sender,ack,ack,9,0,0,acked=1
+17394729336,sender,rtt_sample,data,8,1024,0,rtt_us=50403
+17394729337,sender,rto_update,,,,,rto_us=250015 srtt_us=50015 rttvar_us=3812 reason=sample
+17394729352,sender,send,data,9,1024,0,
+17394779315,sender,ack,ack,10,0,0,acked=1
+17394779317,sender,rtt_sample,data,9,1024,0,rtt_us=49962
+17394779318,sender,rto_update,,,,,rto_us=250008 srtt_us=50008 rttvar_us=2872 reason=sample
+17394779332,sender,send,data,10,1024,0,
+17394829570,sender,ack,ack,11,0,0,acked=1
+17394829572,sender,rtt_sample,data,10,1024,0,rtt_us=50237
+17394829572,sender,rto_update,,,,,rto_us=250036 srtt_us=50036 rttvar_us=2211 reason=sample
+17394829586,sender,send,data,11,1024,0,
+17394880632,sender,ack,ack,12,0,0,acked=1
+17394880635,sender,rtt_sample,data,11,1024,0,rtt_us=51045
+17394880635,sender,rto_update,,,,,rto_us=250162 srtt_us=50162 rttvar_us=1910 reason=sample
+17394880651,sender,send,data,12,1024,0,
+17394930866,sender,ack,ack,13,0,0,acked=1
+17394930869,sender,rtt_sample,data,12,1024,0,rtt_us=50215
+17394930869,sender,rto_update,,,,,rto_us=250168 srtt_us=50168 rttvar_us=1445 reason=sample
+17394930886,sender,send,data,13,1024,0,
+17394980960,sender,ack,ack,14,0,0,acked=1
+17394980962,sender,rtt_sample,data,13,1024,0,rtt_us=50074
+17394980963,sender,rto_update,,,,,rto_us=250156 srtt_us=50156 rttvar_us=1107 reason=sample
+17394980980,sender,send,data,14,1024,0,
+17395031057,sender,ack,ack,15,0,0,acked=1
+17395031059,sender,rtt_sample,data,14,1024,0,rtt_us=50076
+17395031060,sender,rto_update,,,,,rto_us=250146 srtt_us=50146 rttvar_us=850 reason=sample
+17395031074,sender,send,data,15,1024,0,
+17395081502,sender,ack,ack,0,0,0,acked=1
+17395081504,sender,rtt_sample,data,15,1024,0,rtt_us=50426
+17395081504,sender,rto_update,,,,,rto_us=250181 srtt_us=50181 rttvar_us=707 reason=sample
+17395081521,sender,send,data,0,1024,0,
+17395131366,sender,ack,ack,1,0,0,acked=1
+17395131368,sender,rtt_sample,data,0,1024,0,rtt_us=49845
+17395131369,sender,rto_update,,,,,rto_us=250139 srtt_us=50139 rttvar_us=614 reason=sample
+17395131383,sender,send,data,1,1024,0,
+17395181701,sender,ack,ack,2,0,0,acked=1
+17395181704,sender,rtt_sample,data,1,1024,0,rtt_us=50317
+17395181705,sender,rto_update,,,,,rto_us=250161 srtt_us=50161 rttvar_us=505 reason=sample
+17395181722,sender,send,data,2,1024,0,
+17395231047,sender,ack,ack,3,0,0,acked=1
+17395231050,sender,rtt_sample,data,2,1024,0,rtt_us=49325
+17395231050,sender,rto_update,,,,,rto_us=250056 srtt_us=50056 rttvar_us=587 reason=sample
+17395231065,sender,send,data,3,1024,0,
+17395282068,sender,ack,ack,4,0,0,acked=1
+17395282071,sender,rtt_sample,data,3,1024,0,rtt_us=51002
+17395282071,sender,rto_update,,,,,rto_us=250174 srtt_us=50174 rttvar_us=676 reason=sample
+17395282087,sender,send,data,4,1024,0,
+17395332434,sender,ack,ack,5,0,0,acked=1
+17395332436,sender,rtt_sample,data,4,1024,0,rtt_us=50347
+17395332437,sender,rto_update,,,,,rto_us=250195 srtt_us=50195 rttvar_us=550 reason=sample
+17395332452,sender,send,data,5,1024,0,
+17395381795,sender,ack,ack,6,0,0,acked=1
+17395381797,sender,rtt_sample,data,5,1024,0,rtt_us=49342
+17395381798,sender,rto_update,,,,,rto_us=250088 srtt_us=50088 rttvar_us=625 reason=sample
+17395381819,sender,send,data,6,1024,0,
+17395432853,sender,ack,ack,7,0,0,acked=1
+17395432855,sender,rtt_sample,data,6,1024,0,rtt_us=51009
+17395432856,sender,rto_update,,,,,rto_us=250203 srtt_us=50203 rttvar_us=699 reason=sample
+17395432871,sender,send,data,7,1024,0,
+17395481963,sender,ack,ack,8,0,0,acked=1
+17395481965,sender,rtt_sample,data,7,1024,0,rtt_us=49091
+17395481965,sender,rto_update,,,,,rto_us=250064 srtt_us=50064 rttvar_us=802 reason=sample
+17395481980,sender,send,data,8,1024,0,
+17395531285,sender,ack,ack,9,0,0,acked=1
+17395531287,sender,rtt_sample,data,8,1024,0,rtt_us=49304
+17395531287,sender,rto_update,,,,,rto_us=249969 srtt_us=49969 rttvar_us=791 reason=sample
+17395531302,sender,send,data,9,1024,0,
+17395581547,sender,ack,ack,10,0,0,acked=1
+17395581549,sender,rtt_sample,data,9,1024,0,rtt_us=50245
+17395581549,sender,rto_update,,,,,rto_us=250003 srtt_us=50003 rttvar_us=662 reason=sample
+17395581564,sender,send,data,10,1024,0,
+17395631671,sender,ack,ack,11,0,0,acked=1
+17395631673,sender,rtt_sample,data,10,1024,0,rtt_us=50105
+17395631673,sender,rto_update,,,,,rto_us=250015 srtt_us=50015 rttvar_us=522 reason=sample
+17395631690,sender,send,data,11,1024,0,
+17395680900,sender,ack,ack,12,0,0,acked=1
+17395680902,sender,rtt_sample,data,11,1024,0,rtt_us=49210
+17395680902,sender,rto_update,,,,,rto_us=249914 srtt_us=49914 rttvar_us=592 reason=sample
+17395680916,sender,send,data,12,1024,0,
+17395730103,sender,ack,ack,13,0,0,acked=1
+17395730105,sender,rtt_sample,data,12,1024,0,rtt_us=49187
+17395730106,sender,rto_update,,,,,rto_us=249823 srtt_us=49823 rttvar_us=625 reason=sample
+17395730120,sender,send,data,13,1024,0,
+17395780223,sender,ack,ack,14,0,0,acked=1
+17395780225,sender,rtt_sample,data,13,1024,0,rtt_us=50103
+17395780225,sender,rto_update,,,,,rto_us=249858 srtt_us=49858 rttvar_us=538 reason=sample
+17395780239,sender,send,data,14,1024,0,
+17395831026,sender,ack,ack,15,0,0,acked=1
+17395831028,sender,rtt_sample,data,14,1024,0,rtt_us=50786
+17395831028,sender,rto_update,,,,,rto_us=249974 srtt_us=49974 rttvar_us=635 reason=sample
+17395831042,sender,send,data,15,1024,0,
+17395881290,sender,ack,ack,0,0,0,acked=1
+17395881292,sender,rtt_sample,data,15,1024,0,rtt_us=50247
+17395881293,sender,rto_update,,,,,rto_us=250008 srtt_us=50008 rttvar_us=544 reason=sample
+17395881309,sender,send,data,0,1024,0,
+17395931353,sender,ack,ack,1,0,0,acked=1
+17395931355,sender,rtt_sample,data,0,1024,0,rtt_us=50044
+17395931356,sender,rto_update,,,,,rto_us=250012 srtt_us=50012 rttvar_us=417 reason=sample
+17395931371,sender,send,data,1,1024,0,
+17395980676,sender,ack,ack,2,0,0,acked=1
+17395980678,sender,rtt_sample,data,1,1024,0,rtt_us=49305
+17395980678,sender,rto_update,,,,,rto_us=249923 srtt_us=49923 rttvar_us=489 reason=sample
+17395980693,sender,send,data,2,1024,0,
+17396030791,sender,ack,ack,3,0,0,acked=1
+17396030793,sender,rtt_sample,data,2,1024,0,rtt_us=50097
+17396030794,sender,rto_update,,,,,rto_us=249944 srtt_us=49944 rttvar_us=410 reason=sample
+17396030811,sender,send,data,3,1024,0,
+17396080922,sender,ack,ack,4,0,0,acked=1
+17396080924,sender,rtt_sample,data,3,1024,0,rtt_us=50111
+17396080924,sender,rto_update,,,,,rto_us=249964 srtt_us=49964 rttvar_us=349 reason=sample
+17396080938,sender,send,data,4,1024,0,
+17396130875,sender,ack,ack,5,0,0,acked=1
+17396130877,sender,rtt_sample,data,4,1024,0,rtt_us=49937
+17396130878,sender,rto_update,,,,,rto_us=249960 srtt_us=49960 rttvar_us=268 reason=sample
+17396130894,sender,send,data,5,1024,0,
+17396179944,sender,ack,ack,6,0,0,acked=1
+17396179946,sender,rtt_sample,data,5,1024,0,rtt_us=49049
+17396179947,sender,rto_update,,,,,rto_us=249846 srtt_us=49846 rttvar_us=428 reason=sample
+17396179961,sender,send,data,6,1024,0,
+17396230057,sender,ack,ack,7,0,0,acked=1
+17396230059,sender,rtt_sample,data,6,1024,0,rtt_us=50095
+17396230059,sender,rto_update,,,,,rto_us=249877 srtt_us=49877 rttvar_us=383 reason=sample
+17396230074,sender,send,data,7,1024,0,
+17396280245,sender,ack,ack,8,0,0,acked=1
+17396280248,sender,rtt_sample,data,7,1024,0,rtt_us=50171
+17396280248,sender,rto_update,,,,,rto_us=249913 srtt_us=49913 rttvar_us=360 reason=sample
+17396280279,sender,send,data,8,1024,0,
+17396329730,sender,ack,ack,9,0,0,acked=1
+17396329732,sender,rtt_sample,data,8,1024,0,rtt_us=49426
+17396329733,sender,rto_update,,,,,rto_us=249852 srtt_us=49852 rttvar_us=391 reason=sample
+17396329748,sender,send,data,9,1024,0,
+17396381216,sender,ack,ack,10,0,0,acked=1
+17396381218,sender,rtt_sample,data,9,1024,0,rtt_us=51467
+17396381218,sender,rto_update,,,,,rto_us=250053 srtt_us=50053 rttvar_us=697 reason=sample
+17396381235,sender,send,data,10,1024,0,
+17396431169,sender,ack,ack,11,0,0,acked=1
+17396431172,sender,rtt_sample,data,10,1024,0,rtt_us=49934
+17396431173,sender,rto_update,,,,,rto_us=250038 srtt_us=50038 rttvar_us=552 reason=sample
+17396431210,sender,send,data,11,1024,0,
+17396481940,sender,ack,ack,12,0,0,acked=1
+17396481943,sender,rtt_sample,data,11,1024,0,rtt_us=50728
+17396481944,sender,rto_update,,,,,rto_us=250124 srtt_us=50124 rttvar_us=586 reason=sample
+17396481963,sender,send,data,12,1024,0,
+17396531842,sender,ack,ack,13,0,0,acked=1
+17396531844,sender,rtt_sample,data,12,1024,0,rtt_us=49879
+17396531845,sender,rto_update,,,,,rto_us=250093 srtt_us=50093 rttvar_us=500 reason=sample
+17396531860,sender,send,data,13,1024,0,
+17396582010,sender,ack,ack,14,0,0,acked=1
+17396582012,sender,rtt_sample,data,13,1024,0,rtt_us=50150
+17396582012,sender,rto_update,,,,,rto_us=250100 srtt_us=50100 rttvar_us=389 reason=sample
+17396582026,sender,send,data,14,1024,0,
+17396632199,sender,ack,ack,15,0,0,acked=1
+17396632201,sender,rtt_sample,data,14,1024,0,rtt_us=50172
+17396632202,sender,rto_update,,,,,rto_us=250109 srtt_us=50109 rttvar_us=309 reason=sample
+17396632218,sender,send,data,15,1024,0,
+17396681632,sender,ack,ack,0,0,0,acked=1
+17396681634,sender,rtt_sample,data,15,1024,0,rtt_us=49413
+17396681634,sender,rto_update,,,,,rto_us=250022 srtt_us=50022 rttvar_us=405 reason=sample
+17396681650,sender,send,data,0,1024,0,
+17396731019,sender,ack,ack,1,0,0,acked=1
+17396731021,sender,rtt_sample,data,0,1024,0,rtt_us=49368
+17396731022,sender,rto_update,,,,,rto_us=249940 srtt_us=49940 rttvar_us=467 reason=sample
+17396731038,sender,send,data,1,1024,0,
+17396781022,sender,ack,ack,2,0,0,acked=1
+17396781025,sender,rtt_sample,data,1,1024,0,rtt_us=49984
+17396781026,sender,rto_update,,,,,rto_us=249945 srtt_us=49945 rttvar_us=361 reason=sample
+17396781056,sender,send,data,2,1024,0,
+17396830421,sender,ack,ack,3,0,0,acked=1
+17396830423,sender,rtt_sample,data,2,1024,0,rtt_us=49364
+17396830424,sender,rto_update,,,,,rto_us=249872 srtt_us=49872 rttvar_us=416 reason=sample
+17396830440,sender,send,data,3,1024,0,
+17396880574,sender,ack,ack,4,0,0,acked=1
+17396880576,sender,rtt_sample,data,3,1024,0,rtt_us=50134
+17396880577,sender,rto_update,,,,,rto_us=249904 srtt_us=49904 rttvar_us=377 reason=sample
+17396880591,sender,send,data,4,1024,0,
+17396930540,sender,ack,ack,5,0,0,acked=1
+17396930542,sender,rtt_sample,data,4,1024,0,rtt_us=49948
+17396930542,sender,rto_update,,,,,rto_us=249909 srtt_us=49909 rttvar_us=293 reason=sample
+17396930558,sender,send,data,5,1024,0,
+17396980610,sender,ack,ack,6,0,0,acked=1
+17396980612,sender,rtt_sample,data,5,1024,0,rtt_us=50052
+17396980612,sender,rto_update,,,,,rto_us=249926 srtt_us=49926 rttvar_us=255 reason=sample
+17396980629,sender,send,data,6,1024,0,
+17397030542,sender,ack,ack,7,0,0,acked=1
+17397030545,sender,rtt_sample,data,6,1024,0,rtt_us=49912
+17397030545,sender,rto_update,,,,,rto_us=249924 srtt_us=49924 rttvar_us=194 reason=sample
+17397030561,sender,send,data,7,1024,0,
+17397080732,sender,ack,ack,8,0,0,acked=1
+17397080734,sender,rtt_sample,data,7,1024,0,rtt_us=50170
+17397080734,sender,rto_update,,,,,rto_us=249954 srtt_us=49954 rttvar_us=207 reason=sample
+17397080749,sender,send,data,8,1024,0,
+17397130952,sender,ack,ack,9,0,0,acked=1
+17397130954,sender,rtt_sample,data,8,1024,0,rtt_us=50202
+17397130954,sender,rto_update,,,,,rto_us=249985 srtt_us=49985 rttvar_us=217 reason=sample
+17397130969,sender,send,data,9,1024,0,
+17397181994,sender,ack,ack,10,0,0,acked=1
+17397181996,sender,rtt_sample,data,9,1024,0,rtt_us=51024
+17397181997,sender,rto_update,,,,,rto_us=250114 srtt_us=50114 rttvar_us=422 reason=sample
+17397182034,sender,send,data,10,1024,0,
+17397232197,sender,ack,ack,11,0,0,acked=1
+17397232199,sender,rtt_sample,data,10,1024,0,rtt_us=50162
+17397232199,sender,rto_update,,,,,rto_us=250120 srtt_us=50120 rttvar_us=328 reason=sample
+17397232214,sender,send,data,11,1024,0,
+17397282403,sender,ack,ack,12,0,0,acked=1
+17397282406,sender,rtt_sample,data,11,1024,0,rtt_us=50189
+17397282406,sender,rto_update,,,,,rto_us=250128 srtt_us=50128 rttvar_us=263 reason=sample
+17397282421,sender,send,data,12,1024,0,
+17397333358,sender,ack,ack,13,0,0,acked=1
+17397333360,sender,rtt_sample,data,12,1024,0,rtt_us=50937
+17397333360,sender,rto_update,,,,,rto_us=250229 srtt_us=50229 rttvar_us=399 reason=sample
+17397333377,sender,send,data,13,1024,0,
+17397383507,sender,ack,ack,14,0,0,acked=1
+17397383510,sender,rtt_sample,data,13,1024,0,rtt_us=50130
+17397383510,sender,rto_update,,,,,rto_us=250216 srtt_us=50216 rttvar_us=324 reason=sample
+17397383525,sender,send,data,14,1024,0,
+17397433741,sender,ack,ack,15,0,0,acked=1
+17397433743,sender,rtt_sample,data,14,1024,0,rtt_us=50216
+17397433743,sender,rto_update,,,,,rto_us=250216 srtt_us=50216 rttvar_us=243 reason=sample
+17397433758,sender,send,data,15,1024,0,
+17397483141,sender,ack,ack,0,0,0,acked=1
+17397483143,sender,rtt_sample,data,15,1024,0,rtt_us=49382
+17397483143,sender,rto_update,,,,,rto_us=250111 srtt_us=50111 rttvar_us=390 reason=sample
+17397483159,sender,send,data,0,1024,0,
+17397532150,sender,ack,ack,1,0,0,acked=1
+17397532152,sender,rtt_sample,data,0,1024,0,rtt_us=48991
+17397532153,sender,rto_update,,,,,rto_us=249971 srtt_us=49971 rttvar_us=572 reason=sample
+17397532168,sender,send,data,1,1024,0,
+17397582146,sender,ack,ack,2,0,0,acked=1
+17397582147,sender,rtt_sample,data,1,1024,0,rtt_us=49977
+17397582148,sender,rto_update,,,,,rto_us=249971 srtt_us=49971 rttvar_us=430 reason=sample
+17397582162,sender,send,data,2,1024,0,
+17397632391,sender,ack,ack,3,0,0,acked=1
+17397632395,sender,rtt_sample,data,2,1024,0,rtt_us=50229
+17397632395,sender,rto_update,,,,,rto_us=250003 srtt_us=50003 rttvar_us=387 reason=sample
+17397632448,sender,send,data,3,1024,0,
+17397682692,sender,ack,ack,4,0,0,acked=1
+17397682695,sender,rtt_sample,data,3,1024,0,rtt_us=50243
+17397682695,sender,rto_update,,,,,rto_us=250033 srtt_us=50033 rttvar_us=350 reason=sample
+17397682713,sender,send,data,4,1024,0,
+17397732637,sender,ack,ack,5,0,0,acked=1
+17397732639,sender,rtt_sample,data,4,1024,0,rtt_us=49924
+17397732640,sender,rto_update,,,,,rto_us=250019 srtt_us=50019 rttvar_us=289 reason=sample
+17397732655,sender,send,data,5,1024,0,
+17397781926,sender,ack,ack,6,0,0,acked=1
+17397781935,sender,rtt_sample,data,5,1024,0,rtt_us=49270
+17397781936,sender,rto_update,,,,,rto_us=249925 srtt_us=49925 rttvar_us=404 reason=sample
+17397781951,sender,send,data,6,1024,0,
+17397832058,sender,ack,ack,7,0,0,acked=1
+17397832060,sender,rtt_sample,data,6,1024,0,rtt_us=50106
+17397832060,sender,rto_update,,,,,rto_us=249947 srtt_us=49947 rttvar_us=348 reason=sample
+17397832077,sender,send,data,7,1024,0,
+17397881455,sender,ack,ack,8,0,0,acked=1
+17397881457,sender,rtt_sample,data,7,1024,0,rtt_us=49378
+17397881458,sender,rto_update,,,,,rto_us=249875 srtt_us=49875 rttvar_us=403 reason=sample
+17397881473,sender,send,data,8,1024,0,
+17397930579,sender,ack,ack,9,0,0,acked=1
+17397930582,sender,rtt_sample,data,8,1024,0,rtt_us=49105
+17397930582,sender,rto_update,,,,,rto_us=249778 srtt_us=49778 rttvar_us=494 reason=sample
+17397930610,sender,send,data,9,1024,0,
+17397980780,sender,ack,ack,10,0,0,acked=1
+17397980782,sender,rtt_sample,data,9,1024,0,rtt_us=50169
+17397980783,sender,rto_update,,,,,rto_us=249826 srtt_us=49826 rttvar_us=468 reason=sample
+17397980797,sender,send,data,10,1024,0,
+17398030234,sender,ack,ack,11,0,0,acked=1
+17398030236,sender,rtt_sample,data,10,1024,0,rtt_us=49436
+17398030236,sender,rto_update,,,,,rto_us=249777 srtt_us=49777 rttvar_us=448 reason=sample
+17398030252,sender,send,data,11,1024,0,
+17398080503,sender,ack,ack,12,0,0,acked=1
+17398080505,sender,rtt_sample,data,11,1024,0,rtt_us=50251
+17398080505,sender,rto_update,,,,,rto_us=249836 srtt_us=49836 rttvar_us=454 reason=sample
+17398080531,sender,send,data,12,1024,0,
+17398130695,sender,ack,ack,13,0,0,acked=1
+17398130697,sender,rtt_sample,data,12,1024,0,rtt_us=50164
+17398130697,sender,rto_update,,,,,rto_us=249877 srtt_us=49877 rttvar_us=422 reason=sample
+17398130711,sender,send,data,13,1024,0,
+17398180829,sender,ack,ack,14,0,0,acked=1
+17398180831,sender,rtt_sample,data,13,1024,0,rtt_us=50117
+17398180831,sender,rto_update,,,,,rto_us=249907 srtt_us=49907 rttvar_us=376 reason=sample
+17398180846,sender,send,data,14,1024,0,
+17398231084,sender,ack,ack,15,0,0,acked=1
+17398231086,sender,rtt_sample,data,14,1024,0,rtt_us=50237
+17398231087,sender,rto_update,,,,,rto_us=249948 srtt_us=49948 rttvar_us=364 reason=sample
+17398231102,sender,send,data,15,1024,0,
+17398281508,sender,ack,ack,0,0,0,acked=1
+17398281510,sender,rtt_sample,data,15,1024,0,rtt_us=50406
+17398281511,sender,rto_update,,,,,rto_us=250005 srtt_us=50005 rttvar_us=387 reason=sample
+17398281526,sender,send,data,0,1024,0,
+17398331510,sender,ack,ack,1,0,0,acked=1
+17398331512,sender,rtt_sample,data,0,1024,0,rtt_us=49984
+17398331512,sender,rto_update,,,,,rto_us=250002 srtt_us=50002 rttvar_us=295 reason=sample
+17398331528,sender,send,data,1,1024,0,
+17398382605,sender,ack,ack,2,0,0,acked=1
+17398382608,sender,rtt_sample,data,1,1024,0,rtt_us=51076
+17398382608,sender,rto_update,,,,,rto_us=250136 srtt_us=50136 rttvar_us=489 reason=sample
+17398382640,sender,send,data,2,1024,0,
+17398432862,sender,ack,ack,3,0,0,acked=1
+17398432864,sender,rtt_sample,data,2,1024,0,rtt_us=50222
+17398432864,sender,rto_update,,,,,rto_us=250146 srtt_us=50146 rttvar_us=388 reason=sample
+17398432880,sender,send,data,3,1024,0,
+17398482959,sender,ack,ack,4,0,0,acked=1
+17398482961,sender,rtt_sample,data,3,1024,0,rtt_us=50078
+17398482961,sender,rto_update,,,,,rto_us=250137 srtt_us=50137 rttvar_us=308 reason=sample
+17398482976,sender,send,data,4,1024,0,
+17398532180,sender,ack,ack,5,0,0,acked=1
+17398532181,sender,rtt_sample,data,4,1024,0,rtt_us=49203
+17398532182,sender,rto_update,,,,,rto_us=250020 srtt_us=50020 rttvar_us=464 reason=sample
+17398532195,sender,send,data,5,1024,0,
+17398581454,sender,ack,ack,6,0,0,acked=1
+17398581456,sender,rtt_sample,data,5,1024,0,rtt_us=49259
+17398581456,sender,rto_update,,,,,rto_us=249924 srtt_us=49924 rttvar_us=538 reason=sample
+17398581473,sender,send,data,6,1024,0,
+17398632307,sender,ack,ack,7,0,0,acked=1
+17398632309,sender,rtt_sample,data,6,1024,0,rtt_us=50833
+17398632309,sender,rto_update,,,,,rto_us=250037 srtt_us=50037 rttvar_us=630 reason=sample
+17398632325,sender,send,data,7,1024,0,
+17398682639,sender,ack,ack,8,0,0,acked=1
+17398682641,sender,rtt_sample,data,7,1024,0,rtt_us=50312
+17398682641,sender,rto_update,,,,,rto_us=250071 srtt_us=50071 rttvar_us=541 reason=sample
+17398682657,sender,send,data,8,1024,0,
+17398733044,sender,ack,ack,9,0,0,acked=1
+17398733046,sender,rtt_sample,data,8,1024,0,rtt_us=50386
+17398733046,sender,rto_update,,,,,rto_us=250110 srtt_us=50110 rttvar_us=484 reason=sample
+17398733065,sender,send,data,9,1024,0,
+17398782395,sender,ack,ack,10,0,0,acked=1
+17398782399,sender,rtt_sample,data,9,1024,0,rtt_us=49329
+17398782399,sender,rto_update,,,,,rto_us=250012 srtt_us=50012 rttvar_us=558 reason=sample
+17398782433,sender,send,data,10,1024,0,
+17398833045,sender,ack,ack,11,0,0,acked=1
+17398833047,sender,rtt_sample,data,10,1024,0,rtt_us=50611
+17398833048,sender,rto_update,,,,,rto_us=250086 srtt_us=50086 rttvar_us=568 reason=sample
+17398833063,sender,send,data,11,1024,0,
+17398883336,sender,ack,ack,12,0,0,acked=1
+17398883338,sender,rtt_sample,data,11,1024,0,rtt_us=50273
+17398883338,sender,rto_update,,,,,rto_us=250109 srtt_us=50109 rttvar_us=472 reason=sample
+17398883352,sender,send,data,12,1024,0,
+17398933674,sender,ack,ack,13,0,0,acked=1
+17398933676,sender,rtt_sample,data,12,1024,0,rtt_us=50322
+17398933676,sender,rto_update,,,,,rto_us=250135 srtt_us=50135 rttvar_us=407 reason=sample
+17398933692,sender,send,data,13,1024,0,
+17398983015,sender,ack,ack,14,0,0,acked=1
+17398983017,sender,rtt_sample,data,13,1024,0,rtt_us=49323
+17398983018,sender,rto_update,,,,,rto_us=250033 srtt_us=50033 rttvar_us=508 reason=sample
+17398983054,sender,send,data,14,1024,0,
+17399033413,sender,ack,ack,15,0,0,acked=1
+17399033415,sender,rtt_sample,data,14,1024,0,rtt_us=50358
+17399033415,sender,rto_update,,,,,rto_us=250073 srtt_us=50073 rttvar_us=462 reason=sample
+17399033432,sender,send,data,15,1024,0,
+17399083540,sender,ack,ack,0,0,0,acked=1
+17399083542,sender,rtt_sample,data,15,1024,0,rtt_us=50107
+17399083543,sender,rto_update,,,,,rto_us=250077 srtt_us=50077 rttvar_us=355 reason=sample
+17399083558,sender,send,data,0,1024,0,
+17399133827,sender,ack,ack,1,0,0,acked=1
+17399133829,sender,rtt_sample,data,0,1024,0,rtt_us=50269
+17399133829,sender,rto_update,,,,,rto_us=250101 srtt_us=50101 rttvar_us=314 reason=sample
+17399133843,sender,send,data,1,1024,0,
+17399184130,sender,ack,ack,2,0,0,acked=1
+17399184133,sender,rtt_sample,data,1,1024,0,rtt_us=50286
+17399184133,sender,rto_update,,,,,rto_us=250124 srtt_us=50124 rttvar_us=281 reason=sample
+17399184150,sender,send,data,2,1024,0,
+17399235165,sender,ack,ack,3,0,0,acked=1
+17399235167,sender,rtt_sample,data,2,1024,0,rtt_us=51015
+17399235167,sender,rto_update,,,,,rto_us=250235 srtt_us=50235 rttvar_us=433 reason=sample
+17399235183,sender,send,data,3,1024,0,
+17399285320,sender,ack,ack,4,0,0,acked=1
+17399285323,sender,rtt_sample,data,3,1024,0,rtt_us=50136
+17399285323,sender,rto_update,,,,,rto_us=250222 srtt_us=50222 rttvar_us=349 reason=sample
+17399285340,sender,send,data,4,1024,0,
+17399335557,sender,ack,ack,5,0,0,acked=1
+17399335559,sender,rtt_sample,data,4,1024,0,rtt_us=50216
+17399335559,sender,rto_update,,,,,rto_us=250221 srtt_us=50221 rttvar_us=263 reason=sample
+17399335575,sender,send,data,5,1024,0,
+17399384775,sender,ack,ack,6,0,0,acked=1
+17399384778,sender,rtt_sample,data,5,1024,0,rtt_us=49199
+17399384778,sender,rto_update,,,,,rto_us=250093 srtt_us=50093 rttvar_us=452 reason=sample
+17399384793,sender,send,data,6,1024,0,
+17399435105,sender,ack,ack,7,0,0,acked=1
+17399435107,sender,rtt_sample,data,6,1024,0,rtt_us=50311
+17399435107,sender,rto_update,,,,,rto_us=250120 srtt_us=50120 rttvar_us=393 reason=sample
+17399435124,sender,send,data,7,1024,0,
+17399485416,sender,ack,ack,8,0,0,acked=1
+17399485418,sender,rtt_sample,data,7,1024,0,rtt_us=50292
+17399485418,sender,rto_update,,,,,rto_us=250141 srtt_us=50141 rttvar_us=337 reason=sample
+17399485433,sender,send,data,8,1024,0,
+17399536645,sender,ack,ack,9,0,0,acked=1
+17399536647,sender,rtt_sample,data,8,1024,0,rtt_us=51212
+17399536647,sender,rto_update,,,,,rto_us=250274 srtt_us=50274 rttvar_us=520 reason=sample
+17399536662,sender,send,data,9,1024,0,
+17399586664,sender,ack,ack,10,0,0,acked=1
+17399586666,sender,rtt_sample,data,9,1024,0,rtt_us=50001
+17399586666,sender,rto_update,,,,,rto_us=250239 srtt_us=50239 rttvar_us=458 reason=sample
+17399586679,sender,send,data,10,1024,0,
+17399636988,sender,ack,ack,11,0,0,acked=1
+17399636991,sender,rtt_sample,data,10,1024,0,rtt_us=50308
+17399636991,sender,rto_update,,,,,rto_us=250247 srtt_us=50247 rttvar_us=360 reason=sample
+17399637008,sender,send,data,11,1024,0,
+17399686229,sender,ack,ack,12,0,0,acked=1
+17399686231,sender,rtt_sample,data,11,1024,0,rtt_us=49221
+17399686232,sender,rto_update,,,,,rto_us=250118 srtt_us=50118 rttvar_us=526 reason=sample
+17399686247,sender,send,data,12,1024,0,
+17399736432,sender,ack,ack,13,0,0,acked=1
+17399736434,sender,rtt_sample,data,12,1024,0,rtt_us=50185
+17399736435,sender,rto_update,,,,,rto_us=250126 srtt_us=50126 rttvar_us=411 reason=sample
+17399736451,sender,send,data,13,1024,0,
+17399786479,sender,ack,ack,14,0,0,acked=1
+17399786481,sender,rtt_sample,data,13,1024,0,rtt_us=50028
+17399786482,sender,rto_update,,,,,rto_us=250113 srtt_us=50113 rttvar_us=332 reason=sample
+17399786496,sender,send,data,14,1024,0,
+17399836521,sender,ack,ack,15,0,0,acked=1
+17399836524,sender,rtt_sample,data,14,1024,0,rtt_us=50025
+17399836524,sender,rto_update,,,,,rto_us=250102 srtt_us=50102 rttvar_us=271 reason=sample
+17399836540,sender,send,data,15,1024,0,
+17399885985,sender,ack,ack,0,0,0,acked=1
+17399885987,sender,rtt_sample,data,15,1024,0,rtt_us=49444
+17399885988,sender,rto_update,,,,,rto_us=250019 srtt_us=50019 rttvar_us=367 reason=sample
+17399886025,sender,send,data,0,1024,0,
+17399936216,sender,ack,ack,1,0,0,acked=1
+17399936217,sender,rtt_sample,data,0,1024,0,rtt_us=50191
+17399936218,sender,rto_update,,,,,rto_us=250040 srtt_us=50040 rttvar_us=318 reason=sample
+17399936232,sender,send,data,1,1024,0,
+17399987021,sender,ack,ack,2,0,0,acked=1
+17399987024,sender,rtt_sample,data,1,1024,0,rtt_us=50789
+17399987024,sender,rto_update,,,,,rto_us=250133 srtt_us=50133 rttvar_us=425 reason=sample
+17399987056,sender,send,data,2,1024,0,
+17400037192,sender,ack,ack,3,0,0,acked=1
+17400037194,sender,rtt_sample,data,2,1024,0,rtt_us=50136
+17400037195,sender,rto_update,,,,,rto_us=250133 srtt_us=50133 rttvar_us=319 reason=sample
+17400037211,sender,send,data,3,1024,0,
+17400087461,sender,ack,ack,4,0,0,acked=1
+17400087463,sender,rtt_sample,data,3,1024,0,rtt_us=50249
+17400087464,sender,rto_update,,,,,rto_us=250147 srtt_us=50147 rttvar_us=268 reason=sample
+17400087479,sender,send,data,4,1024,0,
+17400136798,sender,ack,ack,5,0,0,acked=1
+17400136802,sender,rtt_sample,data,4,1024,0,rtt_us=49318
+17400136802,sender,rto_update,,,,,rto_us=250043 srtt_us=50043 rttvar_us=408 reason=sample
+17400136837,sender,send,data,5,1024,0,
+17400187078,sender,ack,ack,6,0,0,acked=1
+17400187080,sender,rtt_sample,data,5,1024,0,rtt_us=50240
+17400187080,sender,rto_update,,,,,rto_us=250067 srtt_us=50067 rttvar_us=355 reason=sample
+17400187097,sender,send,data,6,1024,0,
+17400237177,sender,ack,ack,7,0,0,acked=1
+17400237180,sender,rtt_sample,data,6,1024,0,rtt_us=50080
+17400237180,sender,rto_update,,,,,rto_us=250068 srtt_us=50068 rttvar_us=269 reason=sample
+17400237195,sender,send,data,7,1024,0,
+17400287653,sender,ack,ack,8,0,0,acked=1
+17400287654,sender,rtt_sample,data,7,1024,0,rtt_us=50456
+17400287655,sender,rto_update,,,,,rto_us=250116 srtt_us=50116 rttvar_us=298 reason=sample
+17400287671,sender,send,data,8,1024,0,
+17400337923,sender,ack,ack,9,0,0,acked=1
+17400337926,sender,rtt_sample,data,8,1024,0,rtt_us=50251
+17400337926,sender,rto_update,,,,,rto_us=250132 srtt_us=50132 rttvar_us=257 reason=sample
+17400337941,sender,send,data,9,1024,0,
+17400389346,sender,ack,ack,10,0,0,acked=1
+17400389348,sender,rtt_sample,data,9,1024,0,rtt_us=51405
+17400389348,sender,rto_update,,,,,rto_us=250291 srtt_us=50291 rttvar_us=511 reason=sample
+17400389365,sender,send,data,10,1024,0,
+17400438869,sender,ack,ack,11,0,0,acked=1
+17400438871,sender,rtt_sample,data,10,1024,0,rtt_us=49503
+17400438871,sender,rto_update,,,,,rto_us=250192 srtt_us=50192 rttvar_us=580 reason=sample
+17400438887,sender,send,data,11,1024,0,
+17400488890,sender,ack,ack,12,0,0,acked=1
+17400488892,sender,rtt_sample,data,11,1024,0,rtt_us=50002
+17400488892,sender,rto_update,,,,,rto_us=250168 srtt_us=50168 rttvar_us=482 reason=sample
+17400488907,sender,send,data,12,1024,0,
+17400540043,sender,ack,ack,13,0,0,acked=1
+17400540047,sender,rtt_sample,data,12,1024,0,rtt_us=51136
+17400540047,sender,rto_update,,,,,rto_us=250289 srtt_us=50289 rttvar_us=603 reason=sample
+17400540076,sender,send,data,13,1024,0,
+17400589557,sender,ack,ack,14,0,0,acked=1
+17400589559,sender,rtt_sample,data,13,1024,0,rtt_us=49481
+17400589560,sender,rto_update,,,,,rto_us=250188 srtt_us=50188 rttvar_us=654 reason=sample
+17400589574,sender,send,data,14,1024,0,
+17400639868,sender,ack,ack,15,0,0,acked=1
+17400639870,sender,rtt_sample,data,14,1024,0,rtt_us=50293
+17400639870,sender,rto_update,,,,,rto_us=250201 srtt_us=50201 rttvar_us=516 reason=sample
+17400639885,sender,send,data,15,1024,0,
+17400690345,sender,ack,ack,0,0,0,acked=1
+17400690347,sender,rtt_sample,data,15,1024,0,rtt_us=50459
+17400690348,sender,rto_update,,,,,rto_us=250233 srtt_us=50233 rttvar_us=451 reason=sample
+17400690362,sender,send,data,0,1024,0,
+17400740749,sender,ack,ack,1,0,0,acked=1
+17400740751,sender,rtt_sample,data,0,1024,0,rtt_us=50386
+17400740752,sender,rto_update,,,,,rto_us=250252 srtt_us=50252 rttvar_us=376 reason=sample
+17400740768,sender,send,data,1,1024,0,
+17400790990,sender,ack,ack,2,0,0,acked=1
+17400790992,sender,rtt_sample,data,1,1024,0,rtt_us=50222
+17400790993,sender,rto_update,,,,,rto_us=250248 srtt_us=50248 rttvar_us=289 reason=sample
+17400791032,sender,send,data,2,1024,0,
+17400841377,sender,ack,ack,3,0,0,acked=1
+17400841379,sender,rtt_sample,data,2,1024,0,rtt_us=50344
+17400841379,sender,rto_update,,,,,rto_us=250260 srtt_us=50260 rttvar_us=240 reason=sample
+17400841395,sender,send,data,3,1024,0,
+17400891412,sender,ack,ack,4,0,0,acked=1
+17400891415,sender,rtt_sample,data,3,1024,0,rtt_us=50016
+17400891415,sender,rto_update,,,,,rto_us=250229 srtt_us=50229 rttvar_us=241 reason=sample
+17400891429,sender,send,data,4,1024,0,
+17400941717,sender,ack,ack,5,0,0,acked=1
+17400941719,sender,rtt_sample,data,4,1024,0,rtt_us=50287
+17400941719,sender,rto_update,,,,,rto_us=250236 srtt_us=50236 rttvar_us=195 reason=sample
+17400941737,sender,send,data,5,1024,0,
+17400990912,sender,ack,ack,6,0,0,acked=1
+17400990913,sender,rtt_sample,data,5,1024,0,rtt_us=49174
+17400990914,sender,rto_update,,,,,rto_us=250103 srtt_us=50103 rttvar_us=411 reason=sample
+17400990927,sender,send,data,6,1024,0,
+17401040979,sender,ack,ack,7,0,0,acked=1
+17401040981,sender,rtt_sample,data,6,1024,0,rtt_us=50052
+17401040982,sender,rto_update,,,,,rto_us=250096 srtt_us=50096 rttvar_us=321 reason=sample
+17401040997,sender,send,data,7,1024,0,
+17401090119,sender,ack,ack,8,0,0,acked=1
+17401090121,sender,rtt_sample,data,7,1024,0,rtt_us=49122
+17401090121,sender,rto_update,,,,,rto_us=249974 srtt_us=49974 rttvar_us=484 reason=sample
+17401090137,sender,send,data,8,1024,0,
+17401140339,sender,ack,ack,9,0,0,acked=1
+17401140341,sender,rtt_sample,data,8,1024,0,rtt_us=50201
+17401140342,sender,rto_update,,,,,rto_us=250002 srtt_us=50002 rttvar_us=419 reason=sample
+17401140372,sender,send,data,9,1024,0,
+17401189853,sender,ack,ack,10,0,0,acked=1
+17401189855,sender,rtt_sample,data,9,1024,0,rtt_us=49480
+17401189856,sender,rto_update,,,,,rto_us=249936 srtt_us=49936 rttvar_us=444 reason=sample
+17401189870,sender,send,data,10,1024,0,
+17401239159,sender,ack,ack,11,0,0,acked=1
+17401239161,sender,rtt_sample,data,10,1024,0,rtt_us=49288
+17401239162,sender,rto_update,,,,,rto_us=249855 srtt_us=49855 rttvar_us=495 reason=sample
+17401239179,sender,send,data,11,1024,0,
+17401289182,sender,ack,ack,12,0,0,acked=1
+17401289185,sender,rtt_sample,data,11,1024,0,rtt_us=50002
+17401289185,sender,rto_update,,,,,rto_us=249873 srtt_us=49873 rttvar_us=408 reason=sample
+17401289200,sender,send,data,12,1024,0,
+17401339311,sender,ack,ack,13,0,0,acked=1
+17401339313,sender,rtt_sample,data,12,1024,0,rtt_us=50111
+17401339314,sender,rto_update,,,,,rto_us=249902 srtt_us=49902 rttvar_us=365 reason=sample
+17401339331,sender,send,data,13,1024,0,
+17401388767,sender,ack,ack,14,0,0,acked=1
+17401388769,sender,rtt_sample,data,13,1024,0,rtt_us=49435
+17401388769,sender,rto_update,,,,,rto_us=249843 srtt_us=49843 rttvar_us=390 reason=sample
+17401388802,sender,send,data,14,1024,0,
+17401438161,sender,ack,ack,15,0,0,acked=1
+17401438164,sender,rtt_sample,data,14,1024,0,rtt_us=49359
+17401438164,sender,rto_update,,,,,rto_us=249782 srtt_us=49782 rttvar_us=413 reason=sample
+17401438180,sender,send,data,15,1024,0,
+17401488443,sender,ack,ack,0,0,0,acked=1
+17401488445,sender,rtt_sample,data,15,1024,0,rtt_us=50263
+17401488446,sender,rto_update,,,,,rto_us=249842 srtt_us=49842 rttvar_us=430 reason=sample
+17401488461,sender,send,data,0,1024,0,
+17401538585,sender,ack,ack,1,0,0,acked=1
+17401538587,sender,rtt_sample,data,0,1024,0,rtt_us=50124
+17401538588,sender,rto_update,,,,,rto_us=249877 srtt_us=49877 rttvar_us=393 reason=sample
+17401538604,sender,send,data,1,1024,0,
+17401588683,sender,ack,ack,2,0,0,acked=1
+17401588685,sender,rtt_sample,data,1,1024,0,rtt_us=50079
+17401588685,sender,rto_update,,,,,rto_us=249902 srtt_us=49902 rttvar_us=345 reason=sample
+17401588699,sender,send,data,2,1024,0,
+17401638224,sender,ack,ack,3,0,0,acked=1
+17401638226,sender,rtt_sample,data,2,1024,0,rtt_us=49525
+17401638226,sender,rto_update,,,,,rto_us=249854 srtt_us=49854 rttvar_us=353 reason=sample
+17401638241,sender,send,data,3,1024,0,
+17401689136,sender,ack,ack,4,0,0,acked=1
+17401689138,sender,rtt_sample,data,3,1024,0,rtt_us=50895
+17401689138,sender,rto_update,,,,,rto_us=249984 srtt_us=49984 rttvar_us=525 reason=sample
+17401689159,sender,send,data,4,1024,0,
+17401739457,sender,ack,ack,5,0,0,acked=1
+17401739459,sender,rtt_sample,data,4,1024,0,rtt_us=50297
+17401739460,sender,rto_update,,,,,rto_us=250023 srtt_us=50023 rttvar_us=472 reason=sample
+17401739475,sender,send,data,5,1024,0,
+17401790430,sender,ack,ack,6,0,0,acked=1
+17401790433,sender,rtt_sample,data,5,1024,0,rtt_us=50955
+17401790433,sender,rto_update,,,,,rto_us=250139 srtt_us=50139 rttvar_us=587 reason=sample
+17401790453,sender,send,data,6,1024,0,
+17401840548,sender,ack,ack,7,0,0,acked=1
+17401840550,sender,rtt_sample,data,6,1024,0,rtt_us=50094
+17401840550,sender,rto_update,,,,,rto_us=250133 srtt_us=50133 rttvar_us=451 reason=sample
+17401840565,sender,send,data,7,1024,0,
+17401891023,sender,ack,ack,8,0,0,acked=1
+17401891026,sender,rtt_sample,data,7,1024,0,rtt_us=50457
+17401891026,sender,rto_update,,,,,rto_us=250173 srtt_us=50173 rttvar_us=419 reason=sample
+17401891056,sender,send,data,8,1024,0,
+17401940294,sender,ack,ack,9,0,0,acked=1
+17401940296,sender,rtt_sample,data,8,1024,0,rtt_us=49237
+17401940296,sender,rto_update,,,,,rto_us=250056 srtt_us=50056 rttvar_us=548 reason=sample
+17401940312,sender,send,data,9,1024,0,
+17401990668,sender,ack,ack,10,0,0,acked=1
+17401990670,sender,rtt_sample,data,9,1024,0,rtt_us=50356
+17401990671,sender,rto_update,,,,,rto_us=250093 srtt_us=50093 rttvar_us=486 reason=sample
+17401990686,sender,send,data,10,1024,0,
+17402039702,sender,ack,ack,11,0,0,acked=1
+17402039704,sender,rtt_sample,data,10,1024,0,rtt_us=49015
+17402039705,sender,rto_update,,,,,rto_us=249958 srtt_us=49958 rttvar_us=634 reason=sample
+17402039721,sender,send,data,11,1024,0,
+17402088914,sender,ack,ack,12,0,0,acked=1
+17402088915,sender,rtt_sample,data,11,1024,0,rtt_us=49191
+17402088916,sender,rto_update,,,,,rto_us=249862 srtt_us=49862 rttvar_us=667 reason=sample
+17402088929,sender,send,data,12,1024,0,
+17402139158,sender,ack,ack,13,0,0,acked=1
+17402139160,sender,rtt_sample,data,12,1024,0,rtt_us=50228
+17402139160,sender,rto_update,,,,,rto_us=249907 srtt_us=49907 rttvar_us=591 reason=sample
+17402139176,sender,send,data,13,1024,0,
+17402188517,sender,ack,ack,14,0,0,acked=1
+17402188519,sender,rtt_sample,data,13,1024,0,rtt_us=49340
+17402188519,sender,rto_update,,,,,rto_us=249836 srtt_us=49836 rttvar_us=585 reason=sample
+17402188533,sender,send,data,14,1024,0,
+17402237525,sender,ack,ack,15,0,0,acked=1
+17402237526,sender,rtt_sample,data,14,1024,0,rtt_us=48992
+17402237527,sender,rto_update,,,,,rto_us=249730 srtt_us=49730 rttvar_us=649 reason=sample
+17402237541,sender,send,data,15,1024,0,
+17402287536,sender,ack,ack,0,0,0,acked=1
+17402287540,sender,rtt_sample,data,15,1024,0,rtt_us=49994
+17402287540,sender,rto_update,,,,,rto_us=249763 srtt_us=49763 rttvar_us=552 reason=sample
+17402287594,sender,send,data,0,1024,0,
+17402337167,sender,ack,ack,1,0,0,acked=1
+17402337170,sender,rtt_sample,data,0,1024,0,rtt_us=49571
+17402337171,sender,rto_update,,,,,rto_us=249739 srtt_us=49739 rttvar_us=462 reason=sample
+17402337189,sender,send,data,1,1024,0,
+17402387468,sender,ack,ack,2,0,0,acked=1
+17402387470,sender,rtt_sample,data,1,1024,0,rtt_us=50278
+17402387471,sender,rto_update,,,,,rto_us=249806 srtt_us=49806 rttvar_us=481 reason=sample
+17402387488,sender,send,data,2,1024,0,
+17402437620,sender,ack,ack,3,0,0,acked=1
+17402437622,sender,rtt_sample,data,2,1024,0,rtt_us=50132
+17402437622,sender,rto_update,,,,,rto_us=249846 srtt_us=49846 rttvar_us=442 reason=sample
+17402437638,sender,send,data,3,1024,0,
+17402487462,sender,ack,ack,4,0,0,acked=1
+17402487465,sender,rtt_sample,data,3,1024,0,rtt_us=49824
+17402487465,sender,rto_update,,,,,rto_us=249843 srtt_us=49843 rttvar_us=337 reason=sample
+17402487480,sender,send,data,4,1024,0,
+17402537749,sender,ack,ack,5,0,0,acked=1
+17402537752,sender,rtt_sample,data,4,1024,0,rtt_us=50268
+17402537752,sender,rto_update,,,,,rto_us=249896 srtt_us=49896 rttvar_us=359 reason=sample
+17402537769,sender,send,data,5,1024,0,
+17402588056,sender,ack,ack,6,0,0,acked=1
+17402588058,sender,rtt_sample,data,5,1024,0,rtt_us=50287
+17402588059,sender,rto_update,,,,,rto_us=249944 srtt_us=49944 rttvar_us=367 reason=sample
+17402588098,sender,send,data,6,1024,0,
+17402638257,sender,ack,ack,7,0,0,acked=1
+17402638260,sender,rtt_sample,data,6,1024,0,rtt_us=50159
+17402638260,sender,rto_update,,,,,rto_us=249970 srtt_us=49970 rttvar_us=329 reason=sample
+17402638276,sender,send,data,7,1024,0,
+17402689151,sender,ack,ack,8,0,0,acked=1
+17402689153,sender,rtt_sample,data,7,1024,0,rtt_us=50874
+17402689153,sender,rto_update,,,,,rto_us=250083 srtt_us=50083 rttvar_us=472 reason=sample
+17402689170,sender,send,data,8,1024,0,
+17402739483,sender,ack,ack,9,0,0,acked=1
+17402739485,sender,rtt_sample,data,8,1024,0,rtt_us=50312
+17402739485,sender,rto_update,,,,,rto_us=250111 srtt_us=50111 rttvar_us=411 reason=sample
+17402739498,sender,send,data,9,1024,0,
+17402789457,sender,ack,ack,10,0,0,acked=1
+17402789459,sender,rtt_sample,data,9,1024,0,rtt_us=49958
+17402789460,sender,rto_update,,,,,rto_us=250091 srtt_us=50091 rttvar_us=346 reason=sample
+17402789476,sender,send,data,10,1024,0,
+17402838540,sender,ack,ack,11,0,0,acked=1
+17402838541,sender,rtt_sample,data,10,1024,0,rtt_us=49064
+17402838542,sender,rto_update,,,,,rto_us=249962 srtt_us=49962 rttvar_us=516 reason=sample
+17402838556,sender,send,data,11,1024,0,
+17402888629,sender,ack,ack,12,0,0,acked=1
+17402888631,sender,rtt_sample,data,11,1024,0,rtt_us=50073
+17402888632,sender,rto_update,,,,,rto_us=249975 srtt_us=49975 rttvar_us=414 reason=sample
+17402888647,sender,send,data,12,1024,0,
+17402939425,sender,ack,ack,13,0,0,acked=1
+17402939427,sender,rtt_sample,data,12,1024,0,rtt_us=50777
+17402939427,sender,rto_update,,,,,rto_us=250075 srtt_us=50075 rttvar_us=511 reason=sample
+17402939442,sender,send,data,13,1024,0,
+17402988533,sender,ack,ack,14,0,0,acked=1
+17402988535,sender,rtt_sample,data,13,1024,0,rtt_us=49090
+17402988535,sender,rto_update,,,,,rto_us=249951 srtt_us=49951 rttvar_us=629 reason=sample
+17402988548,sender,send,data,14,1024,0,
+17403037714,sender,ack,ack,15,0,0,acked=1
+17403037715,sender,rtt_sample,data,14,1024,0,rtt_us=49165
+17403037716,sender,rto_update,,,,,rto_us=249852 srtt_us=49852 rttvar_us=668 reason=sample
+17403037729,sender,send,data,15,1024,0,
+17403088682,sender,ack,ack,0,0,0,acked=1
+17403088683,sender,rtt_sample,data,15,1024,0,rtt_us=50953
+17403088684,sender,rto_update,,,,,rto_us=249989 srtt_us=49989 rttvar_us=776 reason=sample
+17403088697,sender,send,data,0,1024,0,
+17403139147,sender,ack,ack,1,0,0,acked=1
+17403139149,sender,rtt_sample,data,0,1024,0,rtt_us=50449
+17403139150,sender,rto_update,,,,,rto_us=250046 srtt_us=50046 rttvar_us=697 reason=sample
+17403139166,sender,send,data,1,1024,0,
+17403189343,sender,ack,ack,2,0,0,acked=1
+17403189346,sender,rtt_sample,data,1,1024,0,rtt_us=50176
+17403189346,sender,rto_update,,,,,rto_us=250062 srtt_us=50062 rttvar_us=555 reason=sample
+17403189361,sender,send,data,2,1024,0,
+17403239529,sender,ack,ack,3,0,0,acked=1
+17403239530,sender,rtt_sample,data,2,1024,0,rtt_us=50167
+17403239531,sender,rto_update,,,,,rto_us=250075 srtt_us=50075 rttvar_us=442 reason=sample
+17403239544,sender,send,data,3,1024,0,
+17403289542,sender,ack,ack,4,0,0,acked=1
+17403289544,sender,rtt_sample,data,3,1024,0,rtt_us=49997
+17403289544,sender,rto_update,,,,,rto_us=250065 srtt_us=50065 rttvar_us=351 reason=sample
+17403289558,sender,send,data,4,1024,0,
+17403340480,sender,ack,ack,5,0,0,acked=1
+17403340482,sender,rtt_sample,data,4,1024,0,rtt_us=50922
+17403340482,sender,rto_update,,,,,rto_us=250172 srtt_us=50172 rttvar_us=477 reason=sample
+17403340496,sender,send,data,5,1024,0,
+17403390731,sender,ack,ack,6,0,0,acked=1
+17403390734,sender,rtt_sample,data,5,1024,0,rtt_us=50235
+17403390734,sender,rto_update,,,,,rto_us=250179 srtt_us=50179 rttvar_us=373 reason=sample
+17403390751,sender,send,data,6,1024,0,
+17403440906,sender,ack,ack,7,0,0,acked=1
+17403440909,sender,rtt_sample,data,6,1024,0,rtt_us=50154
+17403440909,sender,rto_update,,,,,rto_us=250175 srtt_us=50175 rttvar_us=286 reason=sample
+17403440926,sender,send,data,7,1024,0,
+17403491106,sender,ack,ack,8,0,0,acked=1
+17403491108,sender,rtt_sample,data,7,1024,0,rtt_us=50180
+17403491108,sender,rto_update,,,,,rto_us=250175 srtt_us=50175 rttvar_us=215 reason=sample
+17403491147,sender,send,data,8,1024,0,
+17403541433,sender,ack,ack,9,0,0,acked=1
+17403541436,sender,rtt_sample,data,8,1024,0,rtt_us=50286
+17403541437,sender,rto_update,,,,,rto_us=250188 srtt_us=50188 rttvar_us=189 reason=sample
+17403541453,sender,send,data,9,1024,0,
+17403591565,sender,ack,ack,10,0,0,acked=1
+17403591566,sender,rtt_sample,data,9,1024,0,rtt_us=50111
+17403591567,sender,rto_update,,,,,rto_us=250178 srtt_us=50178 rttvar_us=161 reason=sample
+17403591580,sender,send,data,10,1024,0,
+17403641558,sender,ack,ack,11,0,0,acked=1
+17403641560,sender,rtt_sample,data,10,1024,0,rtt_us=49977
+17403641560,sender,rto_update,,,,,rto_us=250152 srtt_us=50152 rttvar_us=171 reason=sample
+17403641575,sender,send,data,11,1024,0,
+17403692591,sender,ack,ack,12,0,0,acked=1
+17403692594,sender,rtt_sample,data,11,1024,0,rtt_us=51016
+17403692594,sender,rto_update,,,,,rto_us=250260 srtt_us=50260 rttvar_us=344 reason=sample
+17403692610,sender,send,data,12,1024,0,
+17403742746,sender,ack,ack,13,0,0,acked=1
+17403742749,sender,rtt_sample,data,12,1024,0,rtt_us=50135
+17403742749,sender,rto_update,,,,,rto_us=250244 srtt_us=50244 rttvar_us=289 reason=sample
+17403742766,sender,send,data,13,1024,0,
+17403792872,sender,ack,ack,14,0,0,acked=1
+17403792874,sender,rtt_sample,data,13,1024,0,rtt_us=50105
+17403792874,sender,rto_update,,,,,rto_us=250226 srtt_us=50226 rttvar_us=251 reason=sample
+17403792888,sender,send,data,14,1024,0,
+17403843085,sender,ack,ack,15,0,0,acked=1
+17403843087,sender,rtt_sample,data,14,1024,0,rtt_us=50197
+17403843087,sender,rto_update,,,,,rto_us=250222 srtt_us=50222 rttvar_us=195 reason=sample
+17403843103,sender,send,data,15,1024,0,
+17403893242,sender,ack,ack,0,0,0,acked=1
+17403893244,sender,rtt_sample,data,15,1024,0,rtt_us=50139
+17403893244,sender,rto_update,,,,,rto_us=250211 srtt_us=50211 rttvar_us=167 reason=sample
+17403893257,sender,send,data,0,1024,0,
+17403943561,sender,ack,ack,1,0,0,acked=1
+17403943563,sender,rtt_sample,data,0,1024,0,rtt_us=50303
+17403943563,sender,rto_update,,,,,rto_us=250222 srtt_us=50222 rttvar_us=148 reason=sample
+17403943579,sender,send,data,1,1024,0,
+17403992897,sender,ack,ack,2,0,0,acked=1
+17403992899,sender,rtt_sample,data,1,1024,0,rtt_us=49318
+17403992900,sender,rto_update,,,,,rto_us=250109 srtt_us=50109 rttvar_us=337 reason=sample
+17403992916,sender,send,data,2,1024,0,
+17404042726,sender,ack,ack,3,0,0,acked=1
+17404042727,sender,rtt_sample,data,2,1024,0,rtt_us=49809
+17404042728,sender,rto_update,,,,,rto_us=250071 srtt_us=50071 rttvar_us=327 reason=sample
+17404042741,sender,send,data,3,1024,0,
+17404093310,sender,ack,ack,4,0,0,acked=1
+17404093314,sender,rtt_sample,data,3,1024,0,rtt_us=50569
+17404093314,sender,rto_update,,,,,rto_us=250133 srtt_us=50133 rttvar_us=369 reason=sample
+17404093331,sender,send,data,4,1024,0,
+17404142646,sender,ack,ack,5,0,0,acked=1
+17404142648,sender,rtt_sample,data,4,1024,0,rtt_us=49314
+17404142649,sender,rto_update,,,,,rto_us=250030 srtt_us=50030 rttvar_us=481 reason=sample
+17404142664,sender,send,data,5,1024,0,
+17404192898,sender,ack,ack,6,0,0,acked=1
+17404192900,sender,rtt_sample,data,5,1024,0,rtt_us=50233
+17404192900,sender,rto_update,,,,,rto_us=250055 srtt_us=50055 rttvar_us=411 reason=sample
+17404192915,sender,send,data,6,1024,0,
+17404243192,sender,ack,ack,7,0,0,acked=1
+17404243195,sender,rtt_sample,data,6,1024,0,rtt_us=50277
+17404243196,sender,rto_update,,,,,rto_us=250082 srtt_us=50082 rttvar_us=363 reason=sample
+17404243213,sender,send,data,7,1024,0,
+17404293408,sender,ack,ack,8,0,0,acked=1
+17404293410,sender,rtt_sample,data,7,1024,0,rtt_us=50195
+17404293410,sender,rto_update,,,,,rto_us=250096 srtt_us=50096 rttvar_us=300 reason=sample
+17404293425,sender,send,data,8,1024,0,
+17404343671,sender,ack,ack,9,0,0,acked=1
+17404343673,sender,rtt_sample,data,8,1024,0,rtt_us=50245
+17404343674,sender,rto_update,,,,,rto_us=250114 srtt_us=50114 rttvar_us=262 reason=sample
+17404343689,sender,send,data,9,1024,0,
+17404392915,sender,ack,ack,10,0,0,acked=1
+17404392918,sender,rtt_sample,data,9,1024,0,rtt_us=49225
+17404392918,sender,rto_update,,,,,rto_us=250002 srtt_us=50002 rttvar_us=418 reason=sample
+17404392948,sender,send,data,10,1024,0,
+17404442995,sender,ack,ack,11,0,0,acked=1
+17404442997,sender,rtt_sample,data,10,1024,0,rtt_us=50047
+17404442997,sender,rto_update,,,,,rto_us=250007 srtt_us=50007 rttvar_us=324 reason=sample
+17404443012,sender,send,data,11,1024,0,
+17404492577,sender,ack,ack,12,0,0,acked=1
+17404492579,sender,rtt_sample,data,11,1024,0,rtt_us=49564
+17404492580,sender,rto_update,,,,,rto_us=249951 srtt_us=49951 rttvar_us=353 reason=sample
+17404492596,sender,send,data,12,1024,0,
+17404542822,sender,ack,ack,13,0,0,acked=1
+17404542825,sender,rtt_sample,data,12,1024,0,rtt_us=50226
+17404542825,sender,rto_update,,,,,rto_us=249985 srtt_us=49985 rttvar_us=333 reason=sample
+17404542841,sender,send,data,13,1024,0,
+17404593027,sender,ack,ack,14,0,0,acked=1
+17404593029,sender,rtt_sample,data,13,1024,0,rtt_us=50186
+17404593030,sender,rto_update,,,,,rto_us=250010 srtt_us=50010 rttvar_us=300 reason=sample
+17404593045,sender,send,data,14,1024,0,
+17404642223,sender,ack,ack,15,0,0,acked=1
+17404642226,sender,rtt_sample,data,14,1024,0,rtt_us=49178
+17404642226,sender,rto_update,,,,,rto_us=249906 srtt_us=49906 rttvar_us=433 reason=sample
+17404642241,sender,send,data,15,1024,0,
+17404692522,sender,ack,ack,0,0,0,acked=1
+17404692524,sender,rtt_sample,data,15,1024,0,rtt_us=50280
+17404692525,sender,rto_update,,,,,rto_us=249952 srtt_us=49952 rttvar_us=418 reason=sample
+17404692540,sender,send,data,0,1024,0,
+17404742714,sender,ack,ack,1,0,0,acked=1
+17404742716,sender,rtt_sample,data,0,1024,0,rtt_us=50174
+17404742717,sender,rto_update,,,,,rto_us=249979 srtt_us=49979 rttvar_us=369 reason=sample
+17404742731,sender,send,data,1,1024,0,
+17404792373,sender,ack,ack,2,0,0,acked=1
+17404792375,sender,rtt_sample,data,1,1024,0,rtt_us=49641
+17404792375,sender,rto_update,,,,,rto_us=249936 srtt_us=49936 rttvar_us=361 reason=sample
+17404792392,sender,send,data,2,1024,0,
+17404842632,sender,ack,ack,3,0,0,acked=1
+17404842634,sender,rtt_sample,data,2,1024,0,rtt_us=50240
+17404842634,sender,rto_update,,,,,rto_us=249974 srtt_us=49974 rttvar_us=346 reason=sample
+17404842649,sender,send,data,3,1024,0,
+17404892189,sender,ack,ack,4,0,0,acked=1
+17404892193,sender,rtt_sample,data,3,1024,0,rtt_us=49539
+17404892193,sender,rto_update,,,,,rto_us=249919 srtt_us=49919 rttvar_us=368 reason=sample
+17404892210,sender,send,data,4,1024,0,
+17404941585,sender,ack,ack,5,0,0,acked=1
+17404941587,sender,rtt_sample,data,4,1024,0,rtt_us=49374
+17404941588,sender,rto_update,,,,,rto_us=249850 srtt_us=49850 rttvar_us=412 reason=sample
+17404941604,sender,send,data,5,1024,0,
+17404992676,sender,ack,ack,6,0,0,acked=1
+17404992679,sender,rtt_sample,data,5,1024,0,rtt_us=51072
+17404992679,sender,rto_update,,,,,rto_us=250002 srtt_us=50002 rttvar_us=614 reason=sample
+17404992697,sender,send,data,6,1024,0,
+17405043625,sender,ack,ack,7,0,0,acked=1
+17405043627,sender,rtt_sample,data,6,1024,0,rtt_us=50928
+17405043628,sender,rto_update,,,,,rto_us=250117 srtt_us=50117 rttvar_us=692 reason=sample
+17405043644,sender,send,data,7,1024,0,
+17405093885,sender,ack,ack,8,0,0,acked=1
+17405093887,sender,rtt_sample,data,7,1024,0,rtt_us=50240
+17405093888,sender,rto_update,,,,,rto_us=250132 srtt_us=50132 rttvar_us=549 reason=sample
+17405093903,sender,send,data,8,1024,0,
+17405144384,sender,ack,ack,9,0,0,acked=1
+17405144386,sender,rtt_sample,data,8,1024,0,rtt_us=50480
+17405144386,sender,rto_update,,,,,rto_us=250175 srtt_us=50175 rttvar_us=498 reason=sample
+17405144402,sender,send,data,9,1024,0,
+17405194632,sender,ack,ack,10,0,0,acked=1
+17405194634,sender,rtt_sample,data,9,1024,0,rtt_us=50229
+17405194635,sender,rto_update,,,,,rto_us=250181 srtt_us=50181 rttvar_us=387 reason=sample
+17405194649,sender,send,data,10,1024,0,
+17405244958,sender,ack,ack,11,0,0,acked=1
+17405244961,sender,rtt_sample,data,10,1024,0,rtt_us=50308
+17405244962,sender,rto_update,,,,,rto_us=250196 srtt_us=50196 rttvar_us=322 reason=sample
+17405244977,sender,send,data,11,1024,0,
+17405295143,sender,ack,ack,12,0,0,acked=1
+17405295145,sender,rtt_sample,data,11,1024,0,rtt_us=50166
+17405295168,sender,rto_update,,,,,rto_us=250192 srtt_us=50192 rttvar_us=249 reason=sample
+17405295184,sender,send,data,12,1024,0,
+17405345391,sender,ack,ack,13,0,0,acked=1
+17405345394,sender,rtt_sample,data,12,1024,0,rtt_us=50206
+17405345394,sender,rto_update,,,,,rto_us=250193 srtt_us=50193 rttvar_us=190 reason=sample
+17405345409,sender,send,data,13,1024,0,
+17405395624,sender,ack,ack,14,0,0,acked=1
+17405395626,sender,rtt_sample,data,13,1024,0,rtt_us=50214
+17405395627,sender,rto_update,,,,,rto_us=250195 srtt_us=50195 rttvar_us=147 reason=sample
+17405395642,sender,send,data,14,1024,0,
+17405444842,sender,ack,ack,15,0,0,acked=1
+17405444844,sender,rtt_sample,data,14,1024,0,rtt_us=49199
+17405444844,sender,rto_update,,,,,rto_us=250070 srtt_us=50070 rttvar_us=359 reason=sample
+17405444860,sender,send,data,15,1024,0,
+17405494065,sender,ack,ack,0,0,0,acked=1
+17405494068,sender,rtt_sample,data,15,1024,0,rtt_us=49205
+17405494068,sender,rto_update,,,,,rto_us=249961 srtt_us=49961 rttvar_us=485 reason=sample
+17405494084,sender,send,data,0,1024,0,
+17405543447,sender,ack,ack,1,0,0,acked=1
+17405543449,sender,rtt_sample,data,0,1024,0,rtt_us=49362
+17405543450,sender,rto_update,,,,,rto_us=249886 srtt_us=49886 rttvar_us=513 reason=sample
+17405543465,sender,send,data,1,1024,0,
+17405593326,sender,ack,ack,2,0,0,acked=1
+17405593328,sender,rtt_sample,data,1,1024,0,rtt_us=49860
+17405593328,sender,rto_update,,,,,rto_us=249882 srtt_us=49882 rttvar_us=391 reason=sample
+17405593344,sender,send,data,2,1024,0,
+17405643318,sender,ack,ack,3,0,0,acked=1
+17405643319,sender,rtt_sample,data,2,1024,0,rtt_us=49974
+17405643320,sender,rto_update,,,,,rto_us=249893 srtt_us=49893 rttvar_us=316 reason=sample
+17405643333,sender,send,data,3,1024,0,
+17405693712,sender,ack,ack,4,0,0,acked=1
+17405693714,sender,rtt_sample,data,3,1024,0,rtt_us=50378
+17405693715,sender,rto_update,,,,,rto_us=249953 srtt_us=49953 rttvar_us=358 reason=sample
+17405693730,sender,send,data,4,1024,0,
+17405743180,sender,ack,ack,5,0,0,acked=1
+17405743182,sender,rtt_sample,data,4,1024,0,rtt_us=49448
+17405743183,sender,rto_update,,,,,rto_us=249889 srtt_us=49889 rttvar_us=394 reason=sample
+17405743198,sender,send,data,5,1024,0,
+17405792843,sender,ack,ack,6,0,0,acked=1
+17405792845,sender,rtt_sample,data,5,1024,0,rtt_us=49644
+17405792846,sender,rto_update,,,,,rto_us=249858 srtt_us=49858 rttvar_us=356 reason=sample
+17405792861,sender,send,data,6,1024,0,
+17405841981,sender,ack,ack,7,0,0,acked=1
+17405841983,sender,rtt_sample,data,6,1024,0,rtt_us=49119
+17405841983,sender,rto_update,,,,,rto_us=249765 srtt_us=49765 rttvar_us=451 reason=sample
+17405841998,sender,send,data,7,1024,0,
+17405892093,sender,ack,ack,8,0,0,acked=1
+17405892096,sender,rtt_sample,data,7,1024,0,rtt_us=50094
+17405892096,sender,rto_update,,,,,rto_us=249806 srtt_us=49806 rttvar_us=420 reason=sample
+17405892111,sender,send,data,8,1024,0,
+17405942314,sender,ack,ack,9,0,0,acked=1
+17405942316,sender,rtt_sample,data,8,1024,0,rtt_us=50203
+17405942316,sender,rto_update,,,,,rto_us=249855 srtt_us=49855 rttvar_us=414 reason=sample
+17405942330,sender,send,data,9,1024,0,
+17405992667,sender,ack,ack,10,0,0,acked=1
+17405992670,sender,rtt_sample,data,9,1024,0,rtt_us=50336
+17405992670,sender,rto_update,,,,,rto_us=249915 srtt_us=49915 rttvar_us=430 reason=sample
+17405992686,sender,send,data,10,1024,0,
+17406042778,sender,ack,ack,11,0,0,acked=1
+17406042781,sender,rtt_sample,data,10,1024,0,rtt_us=50092
+17406042781,sender,rto_update,,,,,rto_us=249937 srtt_us=49937 rttvar_us=366 reason=sample
+17406042808,sender,send,data,11,1024,0,
+17406092306,sender,ack,ack,12,0,0,acked=1
+17406092308,sender,rtt_sample,data,11,1024,0,rtt_us=49498
+17406092309,sender,rto_update,,,,,rto_us=249882 srtt_us=49882 rttvar_us=384 reason=sample
+17406092329,sender,send,data,12,1024,0,
+17406142651,sender,ack,ack,13,0,0,acked=1
+17406142655,sender,rtt_sample,data,12,1024,0,rtt_us=50322
+17406142656,sender,rto_update,,,,,rto_us=249937 srtt_us=49937 rttvar_us=398 reason=sample
+17406142672,sender,send,data,13,1024,0,
+17406192024,sender,ack,ack,14,0,0,acked=1
+17406192026,sender,rtt_sample,data,13,1024,0,rtt_us=49351
+17406192050,sender,rto_update,,,,,rto_us=249863 srtt_us=49863 rttvar_us=445 reason=sample
+17406192065,sender,send,data,14,1024,0,
+17406241123,sender,ack,ack,15,0,0,acked=1
+17406241126,sender,rtt_sample,data,14,1024,0,rtt_us=49058
+17406241127,sender,rto_update,,,,,rto_us=249762 srtt_us=49762 rttvar_us=535 reason=sample
+17406241143,sender,send,data,15,1024,0,
+17406290392,sender,ack,ack,0,0,0,acked=1
+17406290394,sender,rtt_sample,data,15,1024,0,rtt_us=49249
+17406290394,sender,rto_update,,,,,rto_us=249697 srtt_us=49697 rttvar_us=529 reason=sample
+17406290408,sender,send,data,0,1024,0,
+17406340686,sender,ack,ack,1,0,0,acked=1
+17406340688,sender,rtt_sample,data,0,1024,0,rtt_us=50278
+17406340688,sender,rto_update,,,,,rto_us=249769 srtt_us=49769 rttvar_us=542 reason=sample
+17406340704,sender,send,data,1,1024,0,
+17406391716,sender,ack,ack,2,0,0,acked=1
+17406391718,sender,rtt_sample,data,1,1024,0,rtt_us=51011
+17406391719,sender,rto_update,,,,,rto_us=249924 srtt_us=49924 rttvar_us=717 reason=sample
+17406391734,sender,send,data,2,1024,0,
+17406441841,sender,ack,ack,3,0,0,acked=1
+17406441842,sender,rtt_sample,data,2,1024,0,rtt_us=50106
+17406441843,sender,rto_update,,,,,rto_us=249946 srtt_us=49946 rttvar_us=583 reason=sample
+17406441857,sender,send,data,3,1024,0,
+17406491652,sender,ack,ack,4,0,0,acked=1
+17406491654,sender,rtt_sample,data,3,1024,0,rtt_us=49795
+17406491654,sender,rto_update,,,,,rto_us=249927 srtt_us=49927 rttvar_us=475 reason=sample
+17406491670,sender,send,data,4,1024,0,
+17406540804,sender,ack,ack,5,0,0,acked=1
+17406540807,sender,rtt_sample,data,4,1024,0,rtt_us=49134
+17406540807,sender,rto_update,,,,,rto_us=249827 srtt_us=49827 rttvar_us=554 reason=sample
+17406540823,sender,send,data,5,1024,0,
+17406590796,sender,ack,ack,6,0,0,acked=1
+17406590797,sender,rtt_sample,data,5,1024,0,rtt_us=49972
+17406590798,sender,rto_update,,,,,rto_us=249845 srtt_us=49845 rttvar_us=451 reason=sample
+17406590819,sender,send,data,6,1024,0,
+17406641022,sender,ack,ack,7,0,0,acked=1
+17406641024,sender,rtt_sample,data,6,1024,0,rtt_us=50202
+17406641024,sender,rto_update,,,,,rto_us=249889 srtt_us=49889 rttvar_us=427 reason=sample
+17406641040,sender,send,data,7,1024,0,
+17406691309,sender,ack,ack,8,0,0,acked=1
+17406691311,sender,rtt_sample,data,7,1024,0,rtt_us=50269
+17406691311,sender,rto_update,,,,,rto_us=249936 srtt_us=49936 rttvar_us=415 reason=sample
+17406691326,sender,send,data,8,1024,0,
+17406741735,sender,ack,ack,9,0,0,acked=1
+17406741737,sender,rtt_sample,data,8,1024,0,rtt_us=50408
+17406741738,sender,rto_update,,,,,rto_us=249995 srtt_us=49995 rttvar_us=429 reason=sample
+17406741753,sender,send,data,9,1024,0,
+17406790834,sender,ack,ack,10,0,0,acked=1
+17406790836,sender,rtt_sample,data,9,1024,0,rtt_us=49080
+17406790837,sender,rto_update,,,,,rto_us=249880 srtt_us=49880 rttvar_us=550 reason=sample
+17406790851,sender,send,data,10,1024,0,
+17406840992,sender,ack,ack,11,0,0,acked=1
+17406840994,sender,rtt_sample,data,10,1024,0,rtt_us=50140
+17406840995,sender,rto_update,,,,,rto_us=249912 srtt_us=49912 rttvar_us=477 reason=sample
+17406841011,sender,send,data,11,1024,0,
+17406891132,sender,ack,ack,12,0,0,acked=1
+17406891134,sender,rtt_sample,data,11,1024,0,rtt_us=50121
+17406891134,sender,rto_update,,,,,rto_us=249938 srtt_us=49938 rttvar_us=410 reason=sample
+17406891149,sender,send,data,12,1024,0,
+17406941483,sender,ack,ack,13,0,0,acked=1
+17406941485,sender,rtt_sample,data,12,1024,0,rtt_us=50333
+17406941486,sender,rto_update,,,,,rto_us=249987 srtt_us=49987 rttvar_us=406 reason=sample
+17406941501,sender,send,data,13,1024,0,
+17406992429,sender,ack,ack,14,0,0,acked=1
+17406992432,sender,rtt_sample,data,13,1024,0,rtt_us=50927
+17406992433,sender,rto_update,,,,,rto_us=250104 srtt_us=50104 rttvar_us=539 reason=sample
+17406992449,sender,send,data,14,1024,0,
+17407042857,sender,ack,ack,15,0,0,acked=1
+17407042859,sender,rtt_sample,data,14,1024,0,rtt_us=50407
+17407042860,sender,rto_update,,,,,rto_us=250141 srtt_us=50141 rttvar_us=480 reason=sample
+17407042876,sender,send,data,15,1024,2,
+17407092261,sender,ack,ack,0,0,0,acked=1
+17407092263,sender,rtt_sample,data,15,1024,2,rtt_us=49385
+17407092285,sender,rto_update,,,,,rto_us=250046 srtt_us=50046 rttvar_us=549 reason=sample
+17407092286,sender,done,,,,,bytes=262144 packets=256
