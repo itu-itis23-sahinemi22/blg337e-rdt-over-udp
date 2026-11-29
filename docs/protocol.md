@@ -267,7 +267,53 @@ Termination is specified in interfaces §4; the design choice is explained in in
 
 ## 9. State-machine diagrams
 
-The state-machine diagrams of the sender and the receiver of all three protocols are drawn in #25.
+The diagrams follow the code: each state is a point where the program waits, each arrow is labelled
+`event, condition / actions`. Notation:
+
+- `n`: packets in the file; `i`, `j`, `base`, `next`: packet indices, which never wrap
+  (section 3); `seq(i) = i mod 2^k`, the number packet `i` carries.
+- `e`: the receiver's expected number, kept modulo `2^k`; `d(x, y) = (x − y) mod 2^k`.
+- `retx(i)`: how often packet `i` has been retransmitted; `x`: the sender's `-x`.
+- "double the RTO": the backoff of section 5.2, up to 2 s. "RTT sample": section 5.3, only for a
+  packet sent once.
+- "invalid datagram": one that fails the checks of interfaces §2.5. It is dropped without a reply,
+  as if it was lost.
+- In the receiver every datagram, valid or not, restarts the `-q` silence timer, which runs from
+  the first datagram on.
+
+The sources are in [diagrams/](diagrams/) (Graphviz); `make diagrams` renders them again.
+
+### 9.1 Sender
+
+**Stop-and-Wait** (`sw_run()`):
+
+![Stop-and-Wait sender](diagrams/sender-sw.png)
+
+**Go-Back-N** (`gbn_run()`):
+
+![Go-Back-N sender](diagrams/sender-gbn.png)
+
+**Selective Repeat** (`sr_run()`):
+
+![Selective Repeat sender](diagrams/sender-sr.png)
+
+### 9.2 Receiver
+
+The three receivers share the receive loop (`run()`): they wait without a time limit for the first
+datagram, then exit after `-q` ms of silence, with 0 once the file is complete and with 1 before.
+They differ in what they deliver and which ACK they send.
+
+**Stop-and-Wait** (`sw_on_data()`):
+
+![Stop-and-Wait receiver](diagrams/receiver-sw.png)
+
+**Go-Back-N** (`gbn_on_data()`):
+
+![Go-Back-N receiver](diagrams/receiver-gbn.png)
+
+**Selective Repeat** (`sr_on_data()`):
+
+![Selective Repeat receiver](diagrams/receiver-sr.png)
 
 ## 10. Where it is implemented
 
