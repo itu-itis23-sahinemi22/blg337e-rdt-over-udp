@@ -1,0 +1,14 @@
+protocol,w,k,scenario,sender_args,receiver_args,data_delay_ms,data_jitter_ms,data_loss,ack_loss,data_corruption,ack_corruption,data_duplication,ack_duplication,data_reordering,ack_reordering,runs,completed,intact,completion_s_mean,completion_s_std,goodput_kbps_mean,goodput_kbps_std,retx_overhead_mean,retx_overhead_std,link_utilization_mean,link_utilization_std,retransmissions_mean,retransmissions_std,timeouts_mean,timeouts_std,rtt_mean_ms_mean,rtt_mean_ms_std,rto_final_ms_mean,rto_final_ms_std
+sw,1,7,scenarios/baseline.conf,,,20,0,0,0,0,0,0,0,0,0,1,1,1,12.846,0,163.253,0,0,0,0.165166,0,0,0,0,0,50.1528,0,250.124,0
+gbn,1,7,scenarios/baseline.conf,,,20,0,0,0,0,0,0,0,0,0,1,1,1,12.837,0,163.368,0,0,0,0.165283,0,0,0,0,0,50.1137,0,249.98,0
+gbn,2,7,scenarios/baseline.conf,,,20,0,0,0,0,0,0,0,0,0,1,1,1,6.40469,0,327.44,0,0,0,0.331277,0,0,0,0,0,49.9812,0,250.291,0
+gbn,4,7,scenarios/baseline.conf,,,20,0,0,0,0,0,0,0,0,0,1,1,1,3.22894,0,649.487,0,0,0,0.657098,0,0,0,0,0,50.197,0,250.097,0
+gbn,8,7,scenarios/baseline.conf,,,20,0,0,0,0,0,0,0,0,0,1,1,1,2.16364,0,969.269,0,0,0,0.980627,0,0,0,0,0,66.6679,0,266.231,0
+gbn,16,7,scenarios/baseline.conf,,,20,0,0,0,0,0,0,0,0,0,1,1,1,2.16327,0,969.437,0,0,0,0.980798,0,0,0,0,0,131.31,0,332.542,0
+gbn,32,7,scenarios/baseline.conf,,,20,0,0,0,0,0,0,0,0,0,1,1,1,2.16308,0,969.522,0,0,0,0.980883,0,0,0,0,0,254.309,0,465.051,0
+sr,1,7,scenarios/baseline.conf,,,20,0,0,0,0,0,0,0,0,0,1,1,1,12.8491,0,163.214,0,0,0,0.165127,0,0,0,0,0,50.1603,0,250.307,0
+sr,2,7,scenarios/baseline.conf,,,20,0,0,0,0,0,0,0,0,0,1,1,1,6.41,0,327.169,0,0,0,0.331003,0,0,0,0,0,50.0096,0,249.886,0
+sr,4,7,scenarios/baseline.conf,,,20,0,0,0,0,0,0,0,0,0,1,1,1,3.23197,0,648.877,0,0,0,0.656481,0,0,0,0,0,50.2049,0,250.239,0
+sr,8,7,scenarios/baseline.conf,,,20,0,0,0,0,0,0,0,0,0,1,1,1,2.16325,0,969.445,0,0,0,0.980805,0,0,0,0,0,66.6766,0,266.369,0
+sr,16,7,scenarios/baseline.conf,,,20,0,0,0,0,0,0,0,0,0,1,1,1,2.16289,0,969.606,0,0,0,0.980969,0,0,0,0,0,131.315,0,332.722,0
+sr,32,7,scenarios/baseline.conf,,,20,0,0,0,0,0,0,0,0,0,1,1,1,2.16341,0,969.372,0,0,0,0.980732,0,0,0,0,0,254.3,0,465.07,0
