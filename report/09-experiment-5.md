@@ -77,7 +77,7 @@ $2^k$, which lies in this window if and only if $2W - 1 \ge 2^k$, that is, $W \g
 Otherwise it lies less than $W$ below the window and is acknowledged again.
 
 | Scenario file                 | Protocol         | $k$ | Dropped ACKs        | Safe limit | Windows run |
-|-------------------------------|------------------|-----|---------------------|------------|-------------|
+|------------------------------|------------------|-----|-----------------|-------|---------|
 | `scenarios/exp5-gbn-k3.conf`  | Go-Back-N        | 3   | $1, \ldots, 8$      | 7          | 1 to 8      |
 | `scenarios/exp5-gbn-k4.conf`  | Go-Back-N        | 4   | $1, \ldots, 16$     | 15         | 1 to 16     |
 | `scenarios/exp5-sr.conf`      | Selective Repeat | 3   | 1                   | 4          | 1 to 5      |
@@ -124,11 +124,92 @@ programs exit with status 0. The failure is silent, as section 10.1 says: only t
 
 ## 9.5 Results
 
-*To be filled in from the runs in `runs/exp5/`.*
+`scripts/run_all.sh exp5` ran all 46 runs and ended with every run as expected: each window up to
+the limit delivered the file intact, and each window above it a corrupted file. The table is
+`runs/exp5/tables.md`, written by `analysis/analyze.py` from the logs in `runs/exp5/`; the 12
+corrupted files are kept as `received.bin` in their run folders.
 
 | Protocol | $k$ | $W$ | Hashes match | Received size (bytes) | Sender / receiver status |
-|----------|-----|-----|--------------|-----------------------|--------------------------|
+|----------|-----|-----|------------|----------|----------|
+| GBN | 3 | 1 | yes | 262144 | 0 / 0 |
+| GBN | 3 | 2 | yes | 262144 | 0 / 0 |
+| GBN | 3 | 3 | yes | 262144 | 0 / 0 |
+| GBN | 3 | 4 | yes | 262144 | 0 / 0 |
+| GBN | 3 | 5 | yes | 262144 | 0 / 0 |
+| GBN | 3 | 6 | yes | 262144 | 0 / 0 |
+| GBN | 3 | 7 | yes | 262144 | 0 / 0 |
+| GBN | 3 | 8 | no, no, no | 270336 | 0 / 0 |
+| GBN | 4 | 1 | yes | 262144 | 0 / 0 |
+| GBN | 4 | 2 | yes | 262144 | 0 / 0 |
+| GBN | 4 | 3 | yes | 262144 | 0 / 0 |
+| GBN | 4 | 4 | yes | 262144 | 0 / 0 |
+| GBN | 4 | 5 | yes | 262144 | 0 / 0 |
+| GBN | 4 | 6 | yes | 262144 | 0 / 0 |
+| GBN | 4 | 7 | yes | 262144 | 0 / 0 |
+| GBN | 4 | 8 | yes | 262144 | 0 / 0 |
+| GBN | 4 | 9 | yes | 262144 | 0 / 0 |
+| GBN | 4 | 10 | yes | 262144 | 0 / 0 |
+| GBN | 4 | 11 | yes | 262144 | 0 / 0 |
+| GBN | 4 | 12 | yes | 262144 | 0 / 0 |
+| GBN | 4 | 13 | yes | 262144 | 0 / 0 |
+| GBN | 4 | 14 | yes | 262144 | 0 / 0 |
+| GBN | 4 | 15 | yes | 262144 | 0 / 0 |
+| GBN | 4 | 16 | no, no, no | 278528 | 0 / 0 |
+| SR | 3 | 1 | yes | 262144 | 0 / 0 |
+| SR | 3 | 2 | yes | 262144 | 0 / 0 |
+| SR | 3 | 3 | yes | 262144 | 0 / 0 |
+| SR | 3 | 4 | yes | 262144 | 0 / 0 |
+| SR | 3 | 5 | no, no, no | 262144 | 0 / 0 |
+| SR | 4 | 1 | yes | 262144 | 0 / 0 |
+| SR | 4 | 2 | yes | 262144 | 0 / 0 |
+| SR | 4 | 3 | yes | 262144 | 0 / 0 |
+| SR | 4 | 4 | yes | 262144 | 0 / 0 |
+| SR | 4 | 5 | yes | 262144 | 0 / 0 |
+| SR | 4 | 6 | yes | 262144 | 0 / 0 |
+| SR | 4 | 7 | yes | 262144 | 0 / 0 |
+| SR | 4 | 8 | yes | 262144 | 0 / 0 |
+| SR | 4 | 9 | no, no, no | 262144 | 0 / 0 |
+
+The SHA-256 of the original file is `b73da7f3ef82cf99…`. The received files of the failing
+windows:
+
+| Protocol | $k$ | $W$ | SHA-256 of the received file (repeats 1, 2, 3) |
+|------------------|-----|-----|--------------------------------------------|
+| Go-Back-N | 3 | 8 | `ecf9e73aa2856c79…`, the same in all three |
+| Go-Back-N | 4 | 16 | `b22a9b8df9fdcf74…`, the same in all three |
+| Selective Repeat | 3 | 5 | `9e1cade50ea92ede…`, the same in all three |
+| Selective Repeat | 4 | 9 | `c24e347560be2def…`, the same in all three |
+
+Comparing the corrupted files with the original block by block (1024 bytes each):
+
+- Go-Back-N, $k$ = 3, $W$ = 8: 270336 bytes, 8 blocks too many. Blocks 0–7 are correct, blocks 8–15
+  repeat blocks 0–7, and from block 16 on the file is the original shifted by 8 blocks.
+- Go-Back-N, $k$ = 4, $W$ = 16: 278528 bytes, 16 blocks too many, in the same way: blocks 16–31 repeat
+  blocks 0–15.
+- Selective Repeat, $k$ = 3, $W$ = 5: the right size; only block 8 differs, and it holds the data of
+  block 0.
+- Selective Repeat, $k$ = 4, $W$ = 9: the right size; only block 16 differs, and it holds the data of
+  block 0.
 
 ## 9.6 Interpretation
 
-*To be written after the runs: compare 9.5 with 9.4.*
+The results confirm the derivation of section 9.1 for both values of $k$:
+
+- **The limits hold exactly.** Under the same scenario, every window up to $2^k - 1$ (Go-Back-N) and
+  $2^{k-1}$ (Selective Repeat) delivered the file intact, and the next window corrupted it: 8 and 16
+  for Go-Back-N, 5 and 9 for Selective Repeat. Below the limit the dropped ACKs only cost timeouts;
+  above it they make the receiver take an old packet for a new one.
+- **The corruption is the one section 9.4 predicted, block for block.** Go-Back-N's receiver, which
+  expected packet $2^k$, accepted the resent packets $0, \ldots, 2^k - 1$ as packets
+  $2^k, \ldots, 2^{k+1} - 1$, wrote the first window twice and, its numbering consistent again,
+  completed the file $2^k$ blocks too long. Selective Repeat's receiver stored the resent packet 0 in
+  the slot of packet $2^k$, which lay inside its window; the real packet $2^k$ then found the slot
+  taken and was discarded, so block $2^k$ holds block 0 and the size is right.
+- **The failure is silent.** In every failing run both programs exited with status 0: the sender
+  received an ACK for every packet and the receiver completed the file. Only the SHA-256 comparison
+  shows the failure, which is why `run_one.sh` checks it on every run (section 10.1).
+- **The failure is deterministic.** The scenarios drop ACKs by index and use no random impairment, so
+  the three repeats of each failing window produced byte-identical files with the same wrong hash.
+
+This is why the program accepts a window above the safe limit only with a warning (interfaces
+§5.2): the protocol cannot detect the error itself.
