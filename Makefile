@@ -76,7 +76,8 @@ spec: $(SPEC_PDF)
 $(SPEC_PDF): docs/protocol.md docs/interfaces.md docs/pdf-header.tex $(DIAGRAMS)
 	pandoc docs/protocol.md docs/interfaces.md -o $@ $(PDF_FLAGS) --resource-path=docs \
 		-M title="BLG 337E Project 1: Protocol Specification" \
-		-M subtitle="Reliable data transfer over UDP: Stop-and-Wait, Go-Back-N, Selective Repeat"
+		-M subtitle="Reliable data transfer over UDP: Stop-and-Wait, Go-Back-N, Selective Repeat" \
+		-M author="Emir Şahin (150220072)" -M author="Yakup Mete Mağden (150240082)"
 
 clean:
 	rm -rf $(BUILD) $(BIN)
