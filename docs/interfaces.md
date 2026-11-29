@@ -447,7 +447,13 @@ Packet-related emulator events include the following fields:
 - id: Unique identifier assigned to each received datagram.
 - dup: 0 for the original packet, 1 for its duplicate.
 - reason: Reason for the event, where applicable.
+- tx_start_us: Scheduled transmission start time in microseconds.
+- tx_end_us: Scheduled transmission end time in microseconds.
+- arrival_us: Scheduled arrival time after propagation in microseconds.
 
+Timing fields are set to 0 until their values are calculated.
+The ts_us column records the actual event logging time,
+while these fields record the simulated link timing.
 Packet IDs start at 1 and increase with each received datagram,
 including retransmissions.
 
@@ -456,7 +462,7 @@ A duplicate retains the same ID as its original packet.
 Example:
 
 ```
-dir=data id=12 dup=0 reason=queue_full
+dir=data id=12 dup=0 reason=queue_full tx_start_us=0 tx_end_us=0 arrival_us=0
 ```
 
 ### 6.4 Timing and analysis
@@ -482,8 +488,16 @@ events for new data packets, excluding retransmissions and duplicate copies.
 
 link_utilization = new_data_transmission_time / completion_time
 
-New data transmission time is the sum of tx_end - tx_start
-for DATA packets without the RETX flag.
+New data transmission time is the sum of
+tx_end_us - tx_start_us for DATA packets without the RETX flag.
+
+These values are taken from the info field rather than
+the actual event logging timestamps to avoid including
+operating system scheduling delays in link utilization.
+
+Actual emulator latency is measured using the difference
+between the ts_us values of forward and recv events
+for the same packet ID.
 
 Both time values must use the same unit.
 
